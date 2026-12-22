@@ -1,7 +1,7 @@
 {
   "schema_version": "helixrt.public.images/v1",
-  "catalog_revision": 2026122202,
-  "updated_at_utc": "2026-12-22T14:33:30Z",
+  "catalog_revision": 2026122203,
+  "updated_at_utc": "2026-12-22T15:12:16Z",
   "default_image_id": "hx3-systems-c-rust-x86_64",
   "images": [
     {
@@ -19,8 +19,8 @@
       "initramfs": {
         "s3_key": "x86_64/hx3-systems-c-rust-2026.12.1.cpio",
         "format": "svr4_newc_cpio",
-        "size_bytes": 6183424,
-        "sha256": "986352c25edc2c0dfd60b0c9d96e633874065281acf0543607c361814fa1bc48",
+        "size_bytes": 6145024,
+        "sha256": "f620e6ce5a1695f200d71b34776e62498a4a65eec71b5a44d3a005c04f3fed01",
         "presigned_url": null
       },
       "rootfs": null
