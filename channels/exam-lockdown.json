@@ -1,0 +1,8 @@
+{
+  "channel": "exam-lockdown",
+  "pinned_default_image_id": "hx3-is110-dotnet-oop-x86_64",
+  "endpoint_override": null,
+  "bucket_override": null,
+  "region_override": null,
+  "announcement": "Exam lockdown channel: pinned guest image and strict SHA-256 verification enforced."
+}

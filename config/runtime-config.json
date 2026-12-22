@@ -1,0 +1,42 @@
+{
+  "schema_version": "helixrt.public.runtime/v1",
+  "config_revision": 2026122201,
+  "updated_at_utc": "2026-12-22T15:15:00Z",
+  "refresh_interval_seconds": 60,
+  "active_channel": "stable",
+  "catalog_path": "config/images-catalog.json",
+  "s3_storage": {
+    "primary": {
+      "name": "primary-eu-s3",
+      "endpoint_url": "https://s3.eu-north-1.amazonaws.com",
+      "region": "eu-north-1",
+      "bucket": "helixrt-vm-images",
+      "key_prefix": "v3/images",
+      "addressing_style": "path",
+      "auth_mode": "auto",
+      "presign_broker_url": null
+    },
+    "fallback_mirrors": [
+      {
+        "name": "cloudflare-r2-eu-mirror",
+        "endpoint_url": "https://cdn-images.helixrt.example.edu",
+        "region": "auto",
+        "bucket": "helixrt-vm-images",
+        "key_prefix": "v3/images",
+        "addressing_style": "path",
+        "auth_mode": "public_or_presigned",
+        "presign_broker_url": null
+      }
+    ]
+  },
+  "service_endpoints": {
+    "practicum_grid_api": "http://127.0.0.1:3000",
+    "canvas_lms_api": "http://127.0.0.1:4000",
+    "feide_oidc_issuer": "https://auth.dataporten.no"
+  },
+  "integrity_policy": {
+    "require_sha256": true,
+    "allow_resumable_range_downloads": true,
+    "max_cached_images_gib": 16
+  }
+}

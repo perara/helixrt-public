@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HelixRT Public Dynamic Runtime Configuration (v1)",
+  "type": "object",
+  "required": ["schema_version", "config_revision", "s3_storage", "integrity_policy"],
+  "properties": {
+    "schema_version": { "const": "helixrt.public.runtime/v1" },
+    "config_revision": { "type": "integer", "minimum": 1 },
+    "refresh_interval_seconds": { "type": "integer", "minimum": 5 },
+    "active_channel": { "type": "string" },
+    "catalog_path": { "type": "string" },
+    "s3_storage": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": { "$ref": "#/$defs/s3Endpoint" },
+        "fallback_mirrors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/s3Endpoint" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "s3Endpoint": {
+      "type": "object",
+      "required": ["name", "endpoint_url", "region", "bucket", "addressing_style", "auth_mode"],
+      "properties": {
+        "name": { "type": "string" },
+        "endpoint_url": { "type": "string" },
+        "region": { "type": "string" },
+        "bucket": { "type": "string" },
+        "key_prefix": { "type": "string" },
+        "addressing_style": { "enum": ["path", "virtual_hosted"] },
+        "auth_mode": { "enum": ["auto", "public_or_presigned", "sigv4"] },
+        "presign_broker_url": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

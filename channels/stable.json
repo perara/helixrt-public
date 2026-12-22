@@ -1,0 +1,8 @@
+{
+  "channel": "stable",
+  "pinned_default_image_id": "hx3-systems-c-rust-x86_64",
+  "endpoint_override": null,
+  "bucket_override": null,
+  "region_override": null,
+  "announcement": "Stable HelixRT v3 S3 VM image channel active."
+}
