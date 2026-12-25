@@ -2,7 +2,7 @@
   "schema_version": "helixrt.public.releases/v1",
   "version": "0.3.0",
   "tag": "v0.3.0",
-  "released_at_utc": "2026-12-25T02:21:00Z",
+  "released_at_utc": "2026-12-25T16:05:12Z",
   "repository": "perara/helixrt-public",
   "release_url": "https://github.com/perara/helixrt-public/releases/tag/v0.3.0",
   "pages_url": "https://perara.github.io/helixrt-public",
@@ -16,24 +16,24 @@
           "label": "Debian / Ubuntu (.deb, zstd)",
           "kind": "deb",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_amd64.deb",
-          "size_bytes": 1064188,
-          "sha256": "7d2f0e2b60fce4944aaaa07fa73685067e07b92b1239389d330b3b9f79f716e6"
+          "size_bytes": 1095206,
+          "sha256": "720d1564b75a957650d37b9f38ca4296f474e2c2ebcc5db1b68be55035746d83"
         },
         {
           "filename": "helixrt-studio_0.3.0_amd64-compat-gzip.deb",
           "label": "Legacy Debian / Ubuntu (.deb, gzip)",
           "kind": "deb-compat",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_amd64-compat-gzip.deb",
-          "size_bytes": 1236580,
-          "sha256": "46e1b0ce140d900c2c9643cd4c5c120a1a7eb496b9bccc66f72dfcdff5e8192e"
+          "size_bytes": 1277614,
+          "sha256": "d63263a193dc27a442526ca5df42eed9dc24d79f6b0c6f0c67c51a431f45a36f"
         },
         {
           "filename": "helixrt-studio_0.3.0_linux_x86_64.tar.gz",
           "label": "Portable AppDir (.tar.gz)",
           "kind": "portable",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_linux_x86_64.tar.gz",
-          "size_bytes": 1236021,
-          "sha256": "40a9c9806a3611dc228b6a4e4aeece3f0e54de28d3e6c6543a82bed437f6ece5"
+          "size_bytes": 1276956,
+          "sha256": "8bbe352af80ad57cdbeae2cf00352e9b2a8ae5f3b6415b0a1c5b0d2c2addd3b5"
         }
       ]
     },
@@ -44,16 +44,24 @@
           "label": "Debian / Ubuntu ARM64 (.deb, zstd)",
           "kind": "deb",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_arm64.deb",
-          "size_bytes": null,
-          "sha256": null
+          "size_bytes": 1057714,
+          "sha256": "11f9da03e3bdf935acd66cab6c56019f9c16089eabeab6e035d6fb67e7861114"
         },
         {
-          "filename": "helixrt-studio_0.3.0_linux_arm64.tar.gz",
+          "filename": "helixrt-studio_0.3.0_arm64-compat-gzip.deb",
+          "label": "Legacy Debian / Ubuntu ARM64 (.deb, gzip)",
+          "kind": "deb-compat",
+          "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_arm64-compat-gzip.deb",
+          "size_bytes": 1200460,
+          "sha256": "d3a22cb0ebf51c061b488576392f1cd1fb913345d3bb475635056078223b4f01"
+        },
+        {
+          "filename": "helixrt-studio_0.3.0_linux_aarch64.tar.gz",
           "label": "Portable AppDir ARM64 (.tar.gz)",
           "kind": "portable",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_linux_arm64.tar.gz",
-          "size_bytes": null,
-          "sha256": null
+          "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_linux_aarch64.tar.gz",
+          "size_bytes": 1200090,
+          "sha256": "e021f951e01804cd69acd31550fc7035f44218052229bac88855b3d3b5aa328f"
         }
       ]
     },
@@ -64,16 +72,16 @@
           "label": "Windows Installer (.msi)",
           "kind": "msi",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_windows_x86_64.msi",
-          "size_bytes": null,
-          "sha256": null
+          "size_bytes": 921600,
+          "sha256": "d26e5816eca95df4c9b92e11cbcba973cef5a1509390103e6b681c82b6677896"
         },
         {
           "filename": "helixrt-studio_0.3.0_windows_x86_64.zip",
           "label": "Portable Archive (.zip)",
           "kind": "zip",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_windows_x86_64.zip",
-          "size_bytes": null,
-          "sha256": null
+          "size_bytes": 1124765,
+          "sha256": "6ce1fce9268d97a396e4c6396c922f494676751bdac990d0f7452c15471358b1"
         }
       ]
     },
@@ -84,16 +92,16 @@
           "label": "Apple Silicon Disk Image (.dmg)",
           "kind": "dmg",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_macos_arm64.dmg",
-          "size_bytes": null,
-          "sha256": null
+          "size_bytes": 1568214,
+          "sha256": "fb9f7f83495cebc6f7dfccfcfd2a849dea1ef8395e08733a3dddf90785140056"
         },
         {
           "filename": "helixrt-studio_0.3.0_macos_arm64.tar.gz",
           "label": "Portable App Bundle (.tar.gz)",
           "kind": "portable",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_macos_arm64.tar.gz",
-          "size_bytes": null,
-          "sha256": null
+          "size_bytes": 1090646,
+          "sha256": "90621ca01965166bda78a6a9b330627f7e33c0ae84135e759f83b955470bd6dd"
         }
       ]
     },
@@ -104,16 +112,16 @@
           "label": "Intel Mac Disk Image (.dmg)",
           "kind": "dmg",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_macos_x86_64.dmg",
-          "size_bytes": null,
-          "sha256": null
+          "size_bytes": 1635058,
+          "sha256": "ccefaf928b99df39bdb72b4f9e6561280db03cdaf90b7653afba7c8274e0f64d"
         },
         {
           "filename": "helixrt-studio_0.3.0_macos_x86_64.tar.gz",
           "label": "Portable App Bundle (.tar.gz)",
           "kind": "portable",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_macos_x86_64.tar.gz",
-          "size_bytes": null,
-          "sha256": null
+          "size_bytes": 1160996,
+          "sha256": "39ffc1b0b58972c2360ebc4ca1966c27879d3509937fec394783af10895283fe"
         }
       ]
     }
