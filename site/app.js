@@ -124,10 +124,22 @@
     return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
   };
 
+  const isPublishedArtifact = (artifact) =>
+    Boolean(artifact && artifact.url && /^[0-9a-f]{64}$/i.test(artifact.sha256 || ""));
+
   const setLink = (id, artifact, fallbackLabel) => {
     const el = document.getElementById(id);
     if (!el || !artifact) return;
-    if (artifact.url) el.href = artifact.url;
+    if (!isPublishedArtifact(artifact)) {
+      el.removeAttribute("href");
+      el.setAttribute("aria-disabled", "true");
+      el.classList.add("is-unavailable");
+      el.textContent = fallbackLabel ? `${fallbackLabel} (coming soon)` : "Coming soon";
+      return;
+    }
+    el.href = artifact.url;
+    el.removeAttribute("aria-disabled");
+    el.classList.remove("is-unavailable");
     if (fallbackLabel) {
       const size = formatBytes(artifact.size_bytes);
       el.textContent = size ? `${fallbackLabel} — ${size}` : fallbackLabel;

@@ -7,7 +7,7 @@
   "release_url": "https://github.com/perara/helixrt-public/releases/tag/v0.3.0",
   "pages_url": "https://perara.github.io/helixrt-public",
   "checksums_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/SHA256SUMS",
-  "manifest_pubkey_ed25519_hex": "0dd8af81fb105e2f60410f3909c492e09c084755216840a421bd2c42918b6678",
+  "manifest_pubkey_ed25519_hex": "032a1fd0cccd7796cb68f0384810b6c2defabb8f03786c78301ec00ed08fc05c",
   "platforms": {
     "linux-x86_64": {
       "artifacts": [

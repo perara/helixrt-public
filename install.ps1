@@ -73,7 +73,7 @@ try {
         }
     }
     if ([string]::IsNullOrWhiteSpace($ExpectedSha)) {
-        throw "SHA-256 entry for $($Artifact.filename) not found in SHA256SUMS."
+        throw "Build '$($Artifact.filename)' is not yet published in $($Manifest.tag) SHA256SUMS. Check https://perara.github.io/helixrt-public/ for available platforms."
     }
 
     $ActualSha = (Get-FileHash -LiteralPath $PkgPath -Algorithm SHA256).Hash.ToLowerInvariant()

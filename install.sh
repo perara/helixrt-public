@@ -173,7 +173,7 @@ else
     log "Fetching SHA256SUMS for integrity verification..."
     curl -fsSL --proto '=https,http' -o "${TMP_DIR}/SHA256SUMS" "${CHECKSUMS_URL}"
     EXPECTED_SHA="$(awk -v fn="${FILENAME}" '$2 == fn || $2 == ("*" fn) { print tolower($1); exit }' "${TMP_DIR}/SHA256SUMS")"
-    [ -n "${EXPECTED_SHA}" ] || die "Filename ${FILENAME} not found in SHA256SUMS"
+    [ -n "${EXPECTED_SHA}" ] || die "Build '${FILENAME}' is not yet published in ${TAG} SHA256SUMS. Check https://perara.github.io/helixrt-public/ for available platforms."
 fi
 
 if command -v sha256sum >/dev/null 2>&1; then

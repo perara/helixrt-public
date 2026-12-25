@@ -16,7 +16,7 @@ export no_proxy="127.0.0.1,localhost,::1"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-PINNED_PUBKEY="0dd8af81fb105e2f60410f3909c492e09c084755216840a421bd2c42918b6678"
+PINNED_PUBKEY="032a1fd0cccd7796cb68f0384810b6c2defabb8f03786c78301ec00ed08fc05c"
 
 TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/helixrt-public-val.XXXXXX")"
 SERVER_PID=""

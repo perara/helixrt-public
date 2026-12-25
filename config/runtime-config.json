@@ -1,7 +1,7 @@
 {
   "schema_version": "helixrt.public.runtime/v1",
-  "config_revision": 2026122201,
-  "updated_at_utc": "2026-12-22T15:15:00Z",
+  "config_revision": 2026122501,
+  "updated_at_utc": "2026-12-25T13:30:00Z",
   "refresh_interval_seconds": 60,
   "active_channel": "stable",
   "catalog_path": "config/images-catalog.json",
@@ -19,13 +19,15 @@
     "fallback_mirrors": []
   },
   "service_endpoints": {
-    "practicum_grid_api": "http://127.0.0.1:3000",
-    "canvas_lms_api": "http://127.0.0.1:4000",
+    "iteron_api": "https://iteron.helixrt.example.edu",
+    "canvas_lms_api": "https://canvas.helixrt.example.edu",
     "feide_oidc_issuer": "https://auth.dataporten.no"
   },
   "integrity_policy": {
     "require_sha256": true,
     "allow_resumable_range_downloads": true,
-    "max_cached_images_gib": 16
+    "max_cached_images_gib": 16,
+    "require_ed25519_manifest_sig": true,
+    "manifest_pubkey_ed25519_hex": "032a1fd0cccd7796cb68f0384810b6c2defabb8f03786c78301ec00ed08fc05c"
   }
 }

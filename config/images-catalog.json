@@ -1,7 +1,7 @@
 {
   "schema_version": "helixrt.public.images/v1",
-  "catalog_revision": 2026122205,
-  "updated_at_utc": "2026-12-22T17:16:18Z",
+  "catalog_revision": 2026122501,
+  "updated_at_utc": "2026-12-25T13:30:00Z",
   "default_image_id": "hx3-systems-c-rust-x86_64",
   "images": [
     {
@@ -30,7 +30,7 @@
       "course": "IS-110-2027V",
       "version": "2027.1.0",
       "arch": "x86_64",
-      "description": "Practicum Grid IS-110 C# / .NET SDK exam image with offline NuGet cache, StudentTests runner, and instructor-isolated .hx3enc FUSE mount.",
+      "description": "ITERON IS-110 C# / .NET SDK exam image with offline NuGet cache, StudentTests runner, and instructor-isolated .hx3enc FUSE mount.",
       "vcpus": 4,
       "ram_mib": 768,
       "network_mode": "deny",

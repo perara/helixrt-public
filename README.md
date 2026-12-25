@@ -18,7 +18,7 @@ Official **public** download site for the **HelixRT Studio student desktop appli
 ## Pinned Ed25519 Root Public Key
 
 ```text
-0dd8af81fb105e2f60410f3909c492e09c084755216840a421bd2c42918b6678
+032a1fd0cccd7796cb68f0384810b6c2defabb8f03786c78301ec00ed08fc05c
 ```
 
 ## Licensing & Support

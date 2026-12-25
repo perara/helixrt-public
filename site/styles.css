@@ -289,6 +289,14 @@ h1 {
   width: 100%;
 }
 
+.is-unavailable,
+.is-unavailable:hover {
+  opacity: 0.62;
+  cursor: not-allowed;
+  pointer-events: none;
+  text-decoration: none;
+}
+
 /* Download Card */
 .download-card, .deploy-card {
   background: var(--surface);

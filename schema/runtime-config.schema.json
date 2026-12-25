@@ -2,57 +2,138 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "HelixRT Public Dynamic Runtime Configuration (v1)",
   "type": "object",
-  "required": ["schema_version", "config_revision", "s3_storage", "integrity_policy"],
+  "required": [
+    "schema_version",
+    "config_revision",
+    "s3_storage",
+    "integrity_policy"
+  ],
   "properties": {
-    "schema_version": { "const": "helixrt.public.runtime/v1" },
-    "config_revision": { "type": "integer", "minimum": 1 },
-    "refresh_interval_seconds": { "type": "integer", "minimum": 5 },
-    "active_channel": { "type": "string" },
-    "catalog_path": { "type": "string" },
+    "schema_version": {
+      "const": "helixrt.public.runtime/v1"
+    },
+    "config_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "refresh_interval_seconds": {
+      "type": "integer",
+      "minimum": 5
+    },
+    "active_channel": {
+      "type": "string"
+    },
+    "catalog_path": {
+      "type": "string"
+    },
     "s3_storage": {
       "type": "object",
-      "required": ["primary"],
+      "required": [
+        "primary"
+      ],
       "properties": {
-        "primary": { "$ref": "#/$defs/s3Endpoint" },
+        "primary": {
+          "$ref": "#/$defs/s3Endpoint"
+        },
         "fallback_mirrors": {
           "type": "array",
-          "items": { "$ref": "#/$defs/s3Endpoint" }
+          "items": {
+            "$ref": "#/$defs/s3Endpoint"
+          }
         }
       }
     },
     "service_endpoints": {
       "type": "object",
       "properties": {
-        "practicum_grid_api": { "type": "string" },
-        "canvas_lms_api": { "type": "string" },
-        "feide_oidc_issuer": { "type": "string" }
+        "practicum_grid_api": {
+          "type": "string"
+        },
+        "canvas_lms_api": {
+          "type": "string"
+        },
+        "feide_oidc_issuer": {
+          "type": "string"
+        },
+        "iteron_api": {
+          "type": "string"
+        }
       }
     },
     "integrity_policy": {
       "type": "object",
-      "required": ["require_sha256"],
+      "required": [
+        "require_sha256"
+      ],
       "properties": {
-        "require_sha256": { "type": "boolean" },
-        "require_ed25519_manifest_sig": { "type": "boolean" },
-        "manifest_pubkey_ed25519_hex": { "type": ["string", "null"] },
-        "allow_resumable_range_downloads": { "type": "boolean" },
-        "max_cached_images_gib": { "type": "integer", "minimum": 1 }
+        "require_sha256": {
+          "type": "boolean"
+        },
+        "require_ed25519_manifest_sig": {
+          "type": "boolean"
+        },
+        "manifest_pubkey_ed25519_hex": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "allow_resumable_range_downloads": {
+          "type": "boolean"
+        },
+        "max_cached_images_gib": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     }
   },
   "$defs": {
     "s3Endpoint": {
       "type": "object",
-      "required": ["name", "endpoint_url", "region", "bucket", "addressing_style", "auth_mode"],
+      "required": [
+        "name",
+        "endpoint_url",
+        "region",
+        "bucket",
+        "addressing_style",
+        "auth_mode"
+      ],
       "properties": {
-        "name": { "type": "string" },
-        "endpoint_url": { "type": "string" },
-        "region": { "type": "string" },
-        "bucket": { "type": "string" },
-        "key_prefix": { "type": "string" },
-        "addressing_style": { "enum": ["path", "virtual_hosted"] },
-        "auth_mode": { "enum": ["auto", "public_or_presigned", "sigv4"] },
-        "presign_broker_url": { "type": ["string", "null"] }
+        "name": {
+          "type": "string"
+        },
+        "endpoint_url": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "bucket": {
+          "type": "string"
+        },
+        "key_prefix": {
+          "type": "string"
+        },
+        "addressing_style": {
+          "enum": [
+            "path",
+            "virtual_hosted"
+          ]
+        },
+        "auth_mode": {
+          "enum": [
+            "auto",
+            "public_or_presigned",
+            "sigv4"
+          ]
+        },
+        "presign_broker_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     }
   }
