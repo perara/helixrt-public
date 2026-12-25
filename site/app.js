@@ -161,10 +161,6 @@
       setLink("dl-mac-x86", findArtifact(rel, "macos-x86_64", "dmg"), "Intel Mac (.dmg)");
       setLink("dl-mac-tar", findArtifact(rel, "macos-arm64", "portable"), "Portable .tar.gz");
 
-      const edgeImg = document.getElementById("cmd-edge-img");
-      if (edgeImg && rel.containers?.edge_gateway) edgeImg.textContent = `docker pull ${rel.containers.edge_gateway}`;
-      const iteronImg = document.getElementById("cmd-iteron-img");
-      if (iteronImg && rel.containers?.iteron) iteronImg.textContent = `docker pull ${rel.containers.iteron}`;
       const slsa = document.getElementById("cmd-verify-slsa");
       if (slsa && rel.checksums_url) {
         slsa.textContent = `curl -fsSLO ${rel.checksums_url}`;

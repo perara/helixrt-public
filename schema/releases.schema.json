@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "HelixRT Public Release Metadata (v1)",
+  "title": "HelixRT Studio Public Student Release Metadata (v1)",
   "type": "object",
   "required": [
     "schema_version",
@@ -12,7 +12,6 @@
     "pages_url",
     "checksums_url",
     "manifest_pubkey_ed25519_hex",
-    "containers",
     "platforms"
   ],
   "properties": {
@@ -25,14 +24,6 @@
     "pages_url": { "type": "string" },
     "checksums_url": { "type": "string" },
     "manifest_pubkey_ed25519_hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-    "containers": {
-      "type": "object",
-      "required": ["edge_gateway", "iteron"],
-      "properties": {
-        "edge_gateway": { "type": "string" },
-        "iteron": { "type": "string" }
-      }
-    },
     "platforms": {
       "type": "object",
       "minProperties": 1,

@@ -57,23 +57,40 @@ rel = json.load(open(os.path.join(root, "releases", "latest.json"), encoding="ut
 assert rel["schema_version"] == "helixrt.public.releases/v1"
 assert re.fullmatch(r"[0-9a-f]{64}", rel["manifest_pubkey_ed25519_hex"])
 assert rel["manifest_pubkey_ed25519_hex"] == pinned_pk
-for k in ("edge_gateway", "iteron"):
-    assert k in rel["containers"]
+assert "containers" not in rel, "releases/latest.json must NOT expose server containers"
 for plat in ("linux-x86_64", "linux-arm64", "windows-x86_64", "macos-arm64", "macos-x86_64"):
     assert plat in rel["platforms"] and len(rel["platforms"][plat]["artifacts"]) >= 1
-print("[PASS] runtime-config, images-catalog, and releases/latest.json contracts verified")
+print("[PASS] runtime-config, images-catalog, and student-only releases/latest.json verified")
 
-# Verify zero private `perara/helixrt` (non-public) links leaked into public assets
+# Verify zero private `perara/helixrt` URL leaks, zero old dual-license strings,
+# and zero server/hosting/container content leaked into public student assets.
 import re as _re
 private_pat = _re.compile(r"github\.com/perara/helixrt(?!-public)(?:[\"/'\s]|$)")
-for rel_p in ("site/index.html", "site/app.js", "releases/latest.json", "install.sh", "install.ps1", "README.md", "SECURITY.md"):
+forbidden_hosting_terms = (
+    "edge-gateway",
+    "helixrt-edge",
+    "ghcr.io",
+    "kubectl",
+    "k3s",
+    "podman",
+    "docker pull",
+    "dev-up.sh",
+    "/proctor",
+    "minio",
+    "caddy",
+)
+for rel_p in ("site/index.html", "site/app.js", "releases/latest.json", "install.sh", "install.ps1", "README.md", "SECURITY.md", "LICENSE", "THIRD_PARTY_LICENSES.md"):
     full_p = os.path.join(root, rel_p)
     txt = open(full_p, "r", encoding="utf-8").read()
+    low = txt.lower()
     if private_pat.search(txt):
         raise SystemExit(f"[FAIL] Private repository URL leaked into {rel_p}")
     if "Apache-2.0 OR GPL-2.0-only" in txt:
         raise SystemExit(f"[FAIL] Old dual-license string left in {rel_p}")
-print("[PASS] Zero private perara/helixrt URL leaks and zero old license strings")
+    for term in forbidden_hosting_terms:
+        if term in low:
+            raise SystemExit(f"[FAIL] Hosting/server term '{term}' leaked into student-only file {rel_p}")
+print("[PASS] Zero private URL leaks, zero old license strings, and zero hosting/server leaks")
 PY
 
 echo "=== [2/5] Ed25519 detached signature checks ==="

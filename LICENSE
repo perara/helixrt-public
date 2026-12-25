@@ -1,42 +1,39 @@
-HelixRT v3 License (Proprietary — Commercial & Free Personal/Student/Authorized Use)
+HelixRT Studio Student Client License (Proprietary — Free for Students & Personal Use)
 
 Copyright (c) 2026 Per-Arne Andersen. All rights reserved.
 
-HelixRT v3 (the Rust workspace under `v3/` and all compiled binaries,
-installers, and container images distributed from `perara/helixrt-public`) is
-an original clean-room implementation owned by Per-Arne Andersen, separate from
-any legacy GPL-licensed components in earlier prototypes.
+This license governs the publicly distributed HelixRT Studio student desktop
+application, installers, and signed configuration files published at
+`perara/helixrt-public`. Server, hosting, and institutional platform software
+are separate proprietary products not distributed here.
 
 1. Copyright Holder & Author-Designated Free Use
-   Per-Arne Andersen — and any university, course, research group, or
-   deployment explicitly authorized in writing by Per-Arne Andersen — holds an
-   unrestricted, perpetual, worldwide, royalty-free right to use, copy, modify,
-   host, integrate, and deploy HelixRT v3 anywhere without fee.
+   Per-Arne Andersen — and any university, course, research group, or program
+   explicitly authorized in writing by Per-Arne Andersen — holds an
+   unrestricted, perpetual, worldwide, royalty-free right to use, distribute,
+   and deploy HelixRT Studio anywhere without fee.
 
-2. Free Student, Personal & Evaluation Use
+2. Free Student & Personal Use
    Students and individual learners may download, install, and run unmodified,
-   officially distributed HelixRT v3 client binaries free of charge on their
-   own devices for coursework, exams, and personal non-commercial learning.
-   Organizations may evaluate HelixRT v3 internally and locally (including
-   local dev stacks such as `dev-up.sh`, `dev-e2e.sh`, and
-   `overlays/local-dev`) free of charge for non-production testing.
+   officially distributed HelixRT Studio client binaries free of charge on
+   their own devices for coursework, exams, and personal non-commercial
+   learning.
 
-3. Commercial & Institutional Production Licensing
+3. Commercial & Institutional Licensing
    Any third-party institutional production deployment, commercial exam
-   delivery, SaaS or managed hosting service, white-labeling, redistribution,
-   bundling, or resale requires a separate written commercial license from
-   Per-Arne Andersen.
+   delivery, redistribution, bundling, white-labeling, or resale requires a
+   separate written commercial license from Per-Arne Andersen.
 
 4. Restrictions
    Except as expressly permitted above or by written agreement, you may not:
-   (a) redistribute, resell, sublicense, or offer HelixRT v3 as a hosted or
-       managed service to third parties;
+   (a) redistribute, resell, sublicense, or bundle HelixRT Studio for third
+       parties;
    (b) remove, obscure, or alter any copyright, attribution, or license notice;
    (c) claim endorsement or official distribution status for modified builds.
 
 5. Third-Party Software & Disclaimer of Warranty
-   Third-party open-source dependencies and separately executed guest/container
-   components remain under their respective upstream licenses; see
+   Third-party open-source dependencies and separately executed guest Linux
+   exam environments remain under their respective upstream licenses; see
    THIRD_PARTY_LICENSES.md for details.
 
    THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR

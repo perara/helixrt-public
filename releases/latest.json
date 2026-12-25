@@ -8,10 +8,6 @@
   "pages_url": "https://perara.github.io/helixrt-public",
   "checksums_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/SHA256SUMS",
   "manifest_pubkey_ed25519_hex": "0dd8af81fb105e2f60410f3909c492e09c084755216840a421bd2c42918b6678",
-  "containers": {
-    "edge_gateway": "ghcr.io/perara/helixrt-edge-gateway:v0.3.0",
-    "iteron": "ghcr.io/perara/helixrt-iteron:v0.3.0"
-  },
   "platforms": {
     "linux-x86_64": {
       "artifacts": [

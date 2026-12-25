@@ -322,7 +322,7 @@ h1 {
 
 .tablist {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.35rem;
   padding: 0.28rem;
   border-radius: 10px;
@@ -597,5 +597,5 @@ h1 {
   .site-nav { display: none; }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
   .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-  .tablist { grid-template-columns: repeat(2, 1fr); }
+  .tablist { grid-template-columns: repeat(3, 1fr); }
 }

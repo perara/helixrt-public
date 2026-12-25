@@ -1,21 +1,20 @@
-# Security Policy — HelixRT v3
+# Security Policy — HelixRT Studio
 
 ## Reporting a Vulnerability
 
 Please report security issues privately via GitHub Security Advisories on **`https://github.com/perara/helixrt-public/security/advisories`** rather than opening a public issue. Include:
-- Affected component (`helixrt-v3` client, `helixrt-edge-gateway`, `iteron`, guest MicroVM image, or installer)
-- OS, architecture, and version
-- Steps to reproduce or proof-of-concept
+- Affected HelixRT Studio version, operating system, and architecture
+- Steps to reproduce or minimal proof-of-concept
 
 ## Pinned Ed25519 Manifest Root Key
 
-Official `helixrt-public` runtime configs, channel overrides, and MicroVM catalogs are signed with:
+Official `helixrt-public` client runtime configs, channel overrides, and exam environment catalogs are signed with:
 
 ```text
 0dd8af81fb105e2f60410f3909c492e09c084755216840a421bd2c42918b6678
 ```
 
-## Verifying Release Binaries
+## Verifying Student Client Downloads
 
 Every release published at **`https://github.com/perara/helixrt-public/releases`** includes a unified `SHA256SUMS` file:
 
