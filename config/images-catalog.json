@@ -1,7 +1,7 @@
 {
   "schema_version": "helixrt.public.images/v1",
-  "catalog_revision": 2026122501,
-  "updated_at_utc": "2026-12-25T13:30:00Z",
+  "catalog_revision": 2026122502,
+  "updated_at_utc": "2026-12-25T18:22:00Z",
   "default_image_id": "hx3-systems-c-rust-x86_64",
   "images": [
     {
@@ -90,23 +90,23 @@
       "course": "CS401",
       "version": "2026.12.1",
       "arch": "aarch64",
-      "description": "ARM64 bootable guest initramfs profile for macOS Hypervisor.framework and Linux aarch64 KVM student laptops.",
+      "description": "Real Alpine Linux 6.12 ARM64 MicroVM image with static musl PID-1 Landlock/seccomp/FUSE agent, BusyBox, and offline GCC 14 toolchain for Apple Silicon Hypervisor.framework.",
       "vcpus": 4,
-      "ram_mib": 512,
+      "ram_mib": 1024,
       "network_mode": "allowlist_docs",
       "kernel": {
         "s3_key": "aarch64/Image-6.12-helixrt-arm64",
         "format": "arm64_image",
-        "size_bytes": 14680064,
-        "sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
-        "presigned_url": null
+        "size_bytes": 34865152,
+        "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
+        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/Image-6.12-helixrt-arm64"
       },
       "initramfs": {
         "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
         "format": "svr4_newc_cpio",
-        "size_bytes": 6553600,
-        "sha256": "f0e1d2c3b4a5968778695a4b3c2d1e0ff0e1d2c3b4a5968778695a4b3c2d1e0f",
-        "presigned_url": null
+        "size_bytes": 174443520,
+        "sha256": "7a597689ec00bb368fb7632166cb9ec7cf3876ba1ed2eaed0f86aba3a682d414",
+        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/hx3-systems-arm64-2026.12.1.cpio"
       },
       "rootfs": null
     }
