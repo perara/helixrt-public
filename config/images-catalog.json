@@ -1,7 +1,7 @@
 {
   "schema_version": "helixrt.public.images/v1",
-  "catalog_revision": 2026122503,
-  "updated_at_utc": "2026-12-25T19:15:00Z",
+  "catalog_revision": 2026122504,
+  "updated_at_utc": "2026-12-25T20:39:00Z",
   "default_image_id": "hx3-systems-c-rust-x86_64",
   "images": [
     {
@@ -104,11 +104,69 @@
       "initramfs": {
         "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
         "format": "svr4_newc_cpio",
-        "size_bytes": 174511616,
-        "sha256": "be9f1d07d49dcde60c9190c14bfddd40abd0b45c94210b5452c154a6cb24f083",
+        "size_bytes": 176542208,
+        "sha256": "3d312644e5499a6ef0cc5b7df17d80984146d0d53d1c46cc236a873686c32825",
         "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/hx3-systems-arm64-2026.12.1.cpio"
       },
       "rootfs": null
+    },
+    {
+      "id": "hx3-rscode-x86_64",
+      "name": "RSCode (Rust VS Code v1.151) Locked IDE Profile (x86_64 KVM)",
+      "course": "CS401",
+      "version": "1.151.0.5",
+      "arch": "x86_64",
+      "description": "Offline-locked, zero-telemetry, anti-AI RSCode (VSRustium, GPUI) inside Cage Wayland kiosk over virtio-gpu 2D scanout and vm.memfd_noexec=2 Ring-0 confinement.",
+      "vcpus": 4,
+      "ram_mib": 1536,
+      "network_mode": "deny",
+      "kernel": null,
+      "initramfs": {
+        "s3_key": "x86_64/hx3-systems-c-rust-2026.12.1.cpio",
+        "format": "svr4_newc_cpio",
+        "size_bytes": 6109184,
+        "sha256": "8b2eb19bb5ac1c1705277b5cfbe87f2e138f52f23e4cd5266a4fb31083d73ff0",
+        "presigned_url": null
+      },
+      "rootfs": {
+        "s3_key": "x86_64/helixrt-ide-rscode-x86_64.ext4",
+        "format": "ext4_ro",
+        "size_bytes": 1677721600,
+        "sha256": "0b03555077147b9985d9f90989e7a64658acb60732a81dcd6c265f49bff52719",
+        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-ide-rscode-x86_64.ext4"
+      }
+    },
+    {
+      "id": "hx3-rscode-arm64",
+      "name": "RSCode (Rust VS Code v1.151) Locked IDE Profile (Apple Silicon / ARM64)",
+      "course": "CS401",
+      "version": "1.151.0.5",
+      "arch": "aarch64",
+      "description": "Offline-locked, zero-telemetry, anti-AI RSCode (VSRustium, GPUI) inside Cage Wayland kiosk on real Alpine Linux 6.12 ARM64 for Apple Silicon Hypervisor.framework.",
+      "vcpus": 4,
+      "ram_mib": 1536,
+      "network_mode": "deny",
+      "kernel": {
+        "s3_key": "aarch64/Image-6.12-helixrt-arm64",
+        "format": "arm64_image",
+        "size_bytes": 34865152,
+        "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
+        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/Image-6.12-helixrt-arm64"
+      },
+      "initramfs": {
+        "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
+        "format": "svr4_newc_cpio",
+        "size_bytes": 176542208,
+        "sha256": "3d312644e5499a6ef0cc5b7df17d80984146d0d53d1c46cc236a873686c32825",
+        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/hx3-systems-arm64-2026.12.1.cpio"
+      },
+      "rootfs": {
+        "s3_key": "aarch64/helixrt-ide-rscode-arm64.ext4",
+        "format": "ext4_ro",
+        "size_bytes": 1677721600,
+        "sha256": "bdc2a0db7e6452cf4d0e6fb5c0bd10817e7aebf55e8bad7eb83563f6008a3de0",
+        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-ide-rscode-arm64.ext4"
+      }
     }
   ]
 }
