@@ -1,6 +1,6 @@
 {
   "schema_version": "helixrt.public.images/v1",
-  "catalog_revision": 2026122506,
+  "catalog_revision": 2026122509,
   "updated_at_utc": "2026-12-25T21:15:00Z",
   "default_image_id": "hx3-systems-c-rust-x86_64",
   "images": [
@@ -104,8 +104,8 @@
       "initramfs": {
         "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
         "format": "svr4_newc_cpio",
-        "size_bytes": 176902144,
-        "sha256": "a1a6e4e33e2baccb2a103591f7192244a7384a82654a5e97b6b500f9827c52fb",
+        "size_bytes": 177005056,
+        "sha256": "bd6fcd62f19585b6ee75ac8d058bc55c0e97e95840a237ebe43e83eda0717af6",
         "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/hx3-systems-arm64-2026.12.1.cpio"
       },
       "rootfs": null
@@ -156,8 +156,8 @@
       "initramfs": {
         "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
         "format": "svr4_newc_cpio",
-        "size_bytes": 176902144,
-        "sha256": "a1a6e4e33e2baccb2a103591f7192244a7384a82654a5e97b6b500f9827c52fb",
+        "size_bytes": 177005056,
+        "sha256": "bd6fcd62f19585b6ee75ac8d058bc55c0e97e95840a237ebe43e83eda0717af6",
         "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/hx3-systems-arm64-2026.12.1.cpio"
       },
       "rootfs": {
