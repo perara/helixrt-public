@@ -69,10 +69,11 @@ private_pat = _re.compile(r"github\.com/perara/helixrt(?!-public)(?:[\"/'\s]|$)"
 for rel_p in ("site/index.html", "site/app.js", "releases/latest.json", "install.sh", "install.ps1", "README.md", "SECURITY.md"):
     full_p = os.path.join(root, rel_p)
     txt = open(full_p, "r", encoding="utf-8").read()
-    # Allow README.md to mention the private repo name in prose without a clickable URL
     if private_pat.search(txt):
         raise SystemExit(f"[FAIL] Private repository URL leaked into {rel_p}")
-print("[PASS] Zero private perara/helixrt URL leaks across public assets")
+    if "Apache-2.0 OR GPL-2.0-only" in txt:
+        raise SystemExit(f"[FAIL] Old dual-license string left in {rel_p}")
+print("[PASS] Zero private perara/helixrt URL leaks and zero old license strings")
 PY
 
 echo "=== [2/5] Ed25519 detached signature checks ==="
@@ -135,6 +136,9 @@ cp -R "${REPO_ROOT}/schema" "${STAGE}/schema"
 cp -R "${REPO_ROOT}/releases" "${STAGE}/releases"
 cp "${REPO_ROOT}/install.sh" "${STAGE}/install.sh"
 cp "${REPO_ROOT}/install.ps1" "${STAGE}/install.ps1"
+cp "${REPO_ROOT}/SECURITY.md" "${STAGE}/SECURITY.md"
+cp "${REPO_ROOT}/LICENSE" "${STAGE}/LICENSE"
+cp "${REPO_ROOT}/THIRD_PARTY_LICENSES.md" "${STAGE}/THIRD_PARTY_LICENSES.md"
 cp "${REPO_ROOT}/.nojekyll" "${STAGE}/.nojekyll"
 
 PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
@@ -159,7 +163,10 @@ for path in \
     "/config/images-catalog.json" \
     "/config/images-catalog.json.sig" \
     "/install.sh" \
-    "/install.ps1"
+    "/install.ps1" \
+    "/SECURITY.md" \
+    "/LICENSE" \
+    "/THIRD_PARTY_LICENSES.md"
 do
     code="$(curl --noproxy '*' -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}${path}")"
     [ "${code}" = "200" ] || { echo "[FAIL] GET ${path} expected 200, got ${code}" >&2; exit 1; }

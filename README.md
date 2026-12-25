@@ -22,6 +22,10 @@ Official **public** distribution repository for **HelixRT v3** (source code is m
 0dd8af81fb105e2f60410f3909c492e09c084755216840a421bd2c42918b6678
 ```
 
+## Licensing
+
+Copyright © 2026 Per-Arne Andersen. All rights reserved. Free for students, personal non-commercial learning, local evaluation, and author-authorized deployments. Institutional production deployments, SaaS/managed hosting, and commercial redistribution require a written commercial license. See [LICENSE](LICENSE) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
 ## Security & Local Validation
 
 - See [SECURITY.md](SECURITY.md) for reporting vulnerabilities and verifying downloads.

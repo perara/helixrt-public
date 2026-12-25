@@ -42,6 +42,8 @@ jobs:
           cp install.sh _site/install.sh
           cp install.ps1 _site/install.ps1
           cp SECURITY.md _site/SECURITY.md
+          cp LICENSE _site/LICENSE
+          cp THIRD_PARTY_LICENSES.md _site/THIRD_PARTY_LICENSES.md
           cp .nojekyll _site/.nojekyll
 
       - uses: actions/configure-pages@v5

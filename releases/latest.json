@@ -20,24 +20,24 @@
           "label": "Debian / Ubuntu (.deb, zstd)",
           "kind": "deb",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_amd64.deb",
-          "size_bytes": 1064196,
-          "sha256": "e3cee10c30e342c010d12d3fa7ebfbf8bed602ca9374a7c35479dad5096a7293"
+          "size_bytes": 1064188,
+          "sha256": "7d2f0e2b60fce4944aaaa07fa73685067e07b92b1239389d330b3b9f79f716e6"
         },
         {
           "filename": "helixrt-studio_0.3.0_amd64-compat-gzip.deb",
           "label": "Legacy Debian / Ubuntu (.deb, gzip)",
           "kind": "deb-compat",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_amd64-compat-gzip.deb",
-          "size_bytes": 1236590,
-          "sha256": "97a169255c9d94e56ecc918b4faaa68ce0609d298a0f436a8a3070939a06f545"
+          "size_bytes": 1236580,
+          "sha256": "46e1b0ce140d900c2c9643cd4c5c120a1a7eb496b9bccc66f72dfcdff5e8192e"
         },
         {
           "filename": "helixrt-studio_0.3.0_linux_x86_64.tar.gz",
           "label": "Portable AppDir (.tar.gz)",
           "kind": "portable",
           "url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_linux_x86_64.tar.gz",
-          "size_bytes": 1236027,
-          "sha256": "81c479df0ab22bbd04405aa9928d8833879ff10b2da414c88249c341a45da88b"
+          "size_bytes": 1236021,
+          "sha256": "40a9c9806a3611dc228b6a4e4aeece3f0e54de28d3e6c6543a82bed437f6ece5"
         }
       ]
     },
