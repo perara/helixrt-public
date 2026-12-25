@@ -19,6 +19,25 @@
           "items": { "$ref": "#/$defs/s3Endpoint" }
         }
       }
+    },
+    "service_endpoints": {
+      "type": "object",
+      "properties": {
+        "practicum_grid_api": { "type": "string" },
+        "canvas_lms_api": { "type": "string" },
+        "feide_oidc_issuer": { "type": "string" }
+      }
+    },
+    "integrity_policy": {
+      "type": "object",
+      "required": ["require_sha256"],
+      "properties": {
+        "require_sha256": { "type": "boolean" },
+        "require_ed25519_manifest_sig": { "type": "boolean" },
+        "manifest_pubkey_ed25519_hex": { "type": ["string", "null"] },
+        "allow_resumable_range_downloads": { "type": "boolean" },
+        "max_cached_images_gib": { "type": "integer", "minimum": 1 }
+      }
     }
   },
   "$defs": {

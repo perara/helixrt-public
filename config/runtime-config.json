@@ -16,18 +16,7 @@
       "auth_mode": "auto",
       "presign_broker_url": null
     },
-    "fallback_mirrors": [
-      {
-        "name": "cloudflare-r2-eu-mirror",
-        "endpoint_url": "https://cdn-images.helixrt.example.edu",
-        "region": "auto",
-        "bucket": "helixrt-vm-images",
-        "key_prefix": "v3/images",
-        "addressing_style": "path",
-        "auth_mode": "public_or_presigned",
-        "presign_broker_url": null
-      }
-    ]
+    "fallback_mirrors": []
   },
   "service_endpoints": {
     "practicum_grid_api": "http://127.0.0.1:3000",

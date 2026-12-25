@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+# HelixRT Public Repo Validator
+#
+# Verifies:
+#   1. All JSON files parse cleanly & match required schema keys
+#   2. All 4 detached Ed25519 `.sig` files are valid 128-hex lowercase signatures
+#      (and cryptographically verified via `helixrt-v3 images list` when available)
+#   3. All YAML workflows parse cleanly via PyYAML
+#   4. `install.sh` passes `bash -n` and `--dry-run` against the staged `_site/`
+#   5. Full local HTTP smoke test of the assembled GitHub Pages `_site/`
+
+set -euo pipefail
+
+export NO_PROXY="127.0.0.1,localhost,::1"
+export no_proxy="127.0.0.1,localhost,::1"
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+PINNED_PUBKEY="0dd8af81fb105e2f60410f3909c492e09c084755216840a421bd2c42918b6678"
+
+TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/helixrt-public-val.XXXXXX")"
+SERVER_PID=""
+cleanup() {
+    if [ -n "${SERVER_PID}" ] && kill -0 "${SERVER_PID}" >/dev/null 2>&1; then
+        kill "${SERVER_PID}" >/dev/null 2>&1 || true
+        wait "${SERVER_PID}" >/dev/null 2>&1 || true
+    fi
+    rm -rf "${TMP_DIR}"
+}
+trap cleanup EXIT
+
+echo "=== [1/5] JSON & schema validation ==="
+python3 - "${REPO_ROOT}" "${PINNED_PUBKEY}" <<'PY'
+import json, os, re, sys
+
+root, pinned_pk = sys.argv[1], sys.argv[2]
+json_count = 0
+for dirpath, dirnames, filenames in os.walk(root):
+    dirnames[:] = [d for d in dirnames if d not in (".git", "_site")]
+    for fn in sorted(filenames):
+        if fn.endswith(".json"):
+            p = os.path.join(dirpath, fn)
+            json.load(open(p, "r", encoding="utf-8"))
+            json_count += 1
+print(f"[PASS] {json_count} JSON files parsed cleanly")
+
+rt = json.load(open(os.path.join(root, "config", "runtime-config.json"), encoding="utf-8"))
+assert rt["schema_version"] == "helixrt.public.runtime/v1"
+assert "primary" in rt["s3_storage"]
+assert rt["integrity_policy"]["require_sha256"] is True
+
+cat = json.load(open(os.path.join(root, "config", "images-catalog.json"), encoding="utf-8"))
+assert cat["schema_version"] == "helixrt.public.images/v1"
+assert len(cat["images"]) >= 1
+
+rel = json.load(open(os.path.join(root, "releases", "latest.json"), encoding="utf-8"))
+assert rel["schema_version"] == "helixrt.public.releases/v1"
+assert re.fullmatch(r"[0-9a-f]{64}", rel["manifest_pubkey_ed25519_hex"])
+assert rel["manifest_pubkey_ed25519_hex"] == pinned_pk
+for k in ("edge_gateway", "iteron"):
+    assert k in rel["containers"]
+for plat in ("linux-x86_64", "linux-arm64", "windows-x86_64", "macos-arm64", "macos-x86_64"):
+    assert plat in rel["platforms"] and len(rel["platforms"][plat]["artifacts"]) >= 1
+print("[PASS] runtime-config, images-catalog, and releases/latest.json contracts verified")
+
+# Verify zero private `perara/helixrt` (non-public) links leaked into public assets
+import re as _re
+private_pat = _re.compile(r"github\.com/perara/helixrt(?!-public)(?:[\"/'\s]|$)")
+for rel_p in ("site/index.html", "site/app.js", "releases/latest.json", "install.sh", "install.ps1", "README.md", "SECURITY.md"):
+    full_p = os.path.join(root, rel_p)
+    txt = open(full_p, "r", encoding="utf-8").read()
+    # Allow README.md to mention the private repo name in prose without a clickable URL
+    if private_pat.search(txt):
+        raise SystemExit(f"[FAIL] Private repository URL leaked into {rel_p}")
+print("[PASS] Zero private perara/helixrt URL leaks across public assets")
+PY
+
+echo "=== [2/5] Ed25519 detached signature checks ==="
+for rel in \
+    "config/runtime-config.json" \
+    "config/images-catalog.json" \
+    "channels/stable.json" \
+    "channels/exam-lockdown.json"
+do
+    sig="${REPO_ROOT}/${rel}.sig"
+    [ -f "${sig}" ] || { echo "[FAIL] Missing signature: ${sig}" >&2; exit 1; }
+    python3 -c 'import re,sys; s=open(sys.argv[1]).read().strip(); assert re.fullmatch(r"[0-9a-f]{128}", s), f"bad sig in {sys.argv[1]}"' "${sig}"
+done
+echo "[PASS] All 4 detached Ed25519 .sig files present and 128-hex lowercase"
+
+HELIXRT_BIN=""
+for cand in \
+    "${HELIXRT_V3_BIN:-}" \
+    "/home/per/projects/helixrt/v3/target/release/helixrt-v3" \
+    "/home/per/projects/helixrt/v3/target/debug/helixrt-v3"
+do
+    if [ -n "${cand}" ] && [ -x "${cand}" ]; then
+        HELIXRT_BIN="${cand}"
+        break
+    fi
+done
+if [ -n "${HELIXRT_BIN}" ]; then
+    HELIXRT_PUBLIC_CONFIG="${REPO_ROOT}" \
+    HELIXRT_PUBLIC_CONFIG_PUBKEY_HEX="${PINNED_PUBKEY}" \
+    HELIXRT_REQUIRE_MANIFEST_SIG=1 \
+    "${HELIXRT_BIN}" images list >/dev/null
+    echo "[PASS] Cryptographic Ed25519 verification passed via helixrt-v3 images list"
+else
+    echo "[SKIP] helixrt-v3 binary not present; format check passed"
+fi
+
+echo "=== [3/5] Workflow YAML & installer syntax checks ==="
+python3 - "${REPO_ROOT}/.github/workflows" <<'PY'
+import os, sys, yaml
+wdir = sys.argv[1]
+count = 0
+for fn in sorted(os.listdir(wdir)):
+    if fn.endswith((".yml", ".yaml")):
+        doc = yaml.safe_load(open(os.path.join(wdir, fn), encoding="utf-8"))
+        assert isinstance(doc, dict) and "jobs" in doc
+        count += 1
+print(f"[PASS] {count} GitHub Actions workflow YAML file(s) parsed cleanly")
+PY
+bash -n "${REPO_ROOT}/install.sh"
+bash -n "${REPO_ROOT}/scripts/validate-public-repo.sh"
+echo "[PASS] install.sh and validate-public-repo.sh passed bash -n"
+
+echo "=== [4/5] Stage _site/ & run live loopback HTTP smoke test ==="
+STAGE="${TMP_DIR}/_site"
+mkdir -p "${STAGE}"
+cp -R "${REPO_ROOT}/site/"* "${STAGE}/"
+cp -R "${REPO_ROOT}/config" "${STAGE}/config"
+cp -R "${REPO_ROOT}/channels" "${STAGE}/channels"
+cp -R "${REPO_ROOT}/schema" "${STAGE}/schema"
+cp -R "${REPO_ROOT}/releases" "${STAGE}/releases"
+cp "${REPO_ROOT}/install.sh" "${STAGE}/install.sh"
+cp "${REPO_ROOT}/install.ps1" "${STAGE}/install.ps1"
+cp "${REPO_ROOT}/.nojekyll" "${STAGE}/.nojekyll"
+
+PORT="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
+python3 -m http.server "${PORT}" --bind 127.0.0.1 --directory "${STAGE}" >/dev/null 2>&1 &
+SERVER_PID=$!
+
+for _ in $(seq 1 30); do
+    if curl --noproxy '*' -fsS "http://127.0.0.1:${PORT}/" >/dev/null 2>&1; then
+        break
+    fi
+    sleep 0.1
+done
+
+for path in \
+    "/" \
+    "/styles.css" \
+    "/app.js" \
+    "/favicon.svg" \
+    "/releases/latest.json" \
+    "/config/runtime-config.json" \
+    "/config/runtime-config.json.sig" \
+    "/config/images-catalog.json" \
+    "/config/images-catalog.json.sig" \
+    "/install.sh" \
+    "/install.ps1"
+do
+    code="$(curl --noproxy '*' -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}${path}")"
+    [ "${code}" = "200" ] || { echo "[FAIL] GET ${path} expected 200, got ${code}" >&2; exit 1; }
+done
+echo "[PASS] All 11 GitHub Pages routes returned HTTP 200"
+
+echo "=== [5/5] Installer dry-run against staged releases/latest.json ==="
+bash "${STAGE}/install.sh" --dry-run --releases-url "http://127.0.0.1:${PORT}/releases/latest.json"
+echo "[PASS] install.sh --dry-run succeeded cleanly"
