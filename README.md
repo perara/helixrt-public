@@ -15,6 +15,14 @@ Official **public** download site for the **HelixRT Studio student desktop appli
    - `channels/stable.json` & `channels/exam-lockdown.json` + `.sig`
    - `releases/latest.json` (`helixrt.public.releases/v1`)
 
+## Status of 0.3.1
+
+- No ITERON course server exists yet, so students cannot sign in, fetch assignments or hand in work.
+- Tested on Linux (x86_64) and on an Apple Silicon Mac.
+- Windows: the app opens, but the Linux environment does not start in our tests. Not ready for coursework.
+- Intel Mac and ARM64 Linux: built, but not run on real computers.
+- The apps are not signed by Apple or Microsoft.
+
 ## Pinned Ed25519 Root Public Key
 
 ```text

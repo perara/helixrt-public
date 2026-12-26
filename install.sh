@@ -81,7 +81,9 @@ die() {
 }
 
 command -v curl >/dev/null 2>&1 || die "curl is required"
-command -v python3 >/dev/null 2>&1 || die "python3 is required"
+if [ "$(uname -s)" != "Darwin" ]; then
+    command -v python3 >/dev/null 2>&1 || die "python3 is required"
+fi
 
 detect_platform() {
     local os arch
@@ -119,7 +121,25 @@ log "Platform: ${PLATFORM} | Method: ${METHOD}"
 log "Fetching release manifest: ${RELEASES_URL}"
 curl -fsSL --proto '=https,http' --max-time 20 -o "${TMP_DIR}/releases.json" "${RELEASES_URL}"
 
-RESOLVED="$(python3 - "${TMP_DIR}/releases.json" "${PLATFORM}" "${METHOD}" "${REQ_VERSION}" <<'PY'
+# macOS ships no Python (python3 is a stub that asks to install Xcode tools), so use its
+# built-in JavaScript there.
+resolve_artifact() {
+    if [ "$(uname -s)" = "Darwin" ]; then
+        osascript -l JavaScript - "$@" <<'JS'
+function run(argv) {
+    ObjC.import('Foundation');
+    const text = $.NSString.stringWithContentsOfFileEncodingError(argv[0], $.NSUTF8StringEncoding, null).js;
+    const doc = JSON.parse(text), plat = argv[1], method = argv[2], want = argv[3];
+    if (doc.schema_version !== 'helixrt.public.releases/v1') throw new Error('Unexpected release manifest schema');
+    if (want && doc.tag !== want && doc.version !== want.replace(/^v/, '')) throw new Error('Requested version ' + want + ' does not match manifest tag ' + doc.tag);
+    const chosen = (((doc.platforms || {})[plat] || {}).artifacts || []).find(a => a.kind === method);
+    if (!chosen) throw new Error("No '" + method + "' package published for " + plat);
+    return [doc.tag, chosen.filename, chosen.url, chosen.sha256 || '', doc.checksums_url, chosen.kind].join('\n');
+}
+JS
+        return
+    fi
+    python3 - "$@" <<'PY'
 import json, sys
 doc = json.load(open(sys.argv[1], "r", encoding="utf-8"))
 plat, method, req_ver = sys.argv[2], sys.argv[3], sys.argv[4]
@@ -132,7 +152,7 @@ if not entry:
 artifacts = entry.get("artifacts", [])
 chosen = next((a for a in artifacts if a.get("kind") == method), None)
 if chosen is None:
-    chosen = artifacts[0]
+    raise SystemExit(f"No '{method}' package published for {plat}")
 print(doc.get("tag", ""))
 print(chosen.get("filename", ""))
 print(chosen.get("url", ""))
@@ -140,7 +160,8 @@ print(chosen.get("sha256") or "")
 print(doc.get("checksums_url", ""))
 print(chosen.get("kind", ""))
 PY
-)"
+}
+RESOLVED="$(resolve_artifact "${TMP_DIR}/releases.json" "${PLATFORM}" "${METHOD}" "${REQ_VERSION}")"
 
 TAG="$(printf '%s\n' "${RESOLVED}" | sed -n '1p')"
 FILENAME="$(printf '%s\n' "${RESOLVED}" | sed -n '2p')"
@@ -194,6 +215,7 @@ case "${ACTUAL_KIND}" in
     deb)
         log "Installing ${FILENAME} via dpkg (may prompt for sudo)..."
         sudo dpkg -i "${TMP_DIR}/${FILENAME}" || sudo apt-get install -f -y
+        command -v helixrt-v3 >/dev/null 2>&1 || die "Installation did not complete. See the messages above."
         log "✓ Installed HelixRT v3. Run: helixrt-v3 preflight && helixrt-v3 ui"
         ;;
     dmg)

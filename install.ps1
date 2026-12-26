@@ -41,7 +41,7 @@ $Platform = $Manifest.platforms.'windows-x86_64'
 if ($null -eq $Platform) { throw 'No Windows x86_64 artifacts found in manifest.' }
 
 $Artifact = $Platform.artifacts | Where-Object { $_.kind -eq $Method } | Select-Object -First 1
-if ($null -eq $Artifact) { $Artifact = $Platform.artifacts | Select-Object -First 1 }
+if ($null -eq $Artifact) { throw "No '$Method' package published for Windows x86_64." }
 
 Write-Info "Resolved $($Manifest.tag): $($Artifact.filename) ($($Artifact.kind))"
 Write-Info "Download URL: $($Artifact.url)"
@@ -84,17 +84,25 @@ try {
 
     if ($Artifact.kind -eq 'msi') {
         Write-Info "Installing $($Artifact.filename)..."
-        Start-Process msiexec.exe -ArgumentList "/i `"$PkgPath`" /passive" -Wait
+        $Msi = Start-Process msiexec.exe -ArgumentList "/i `"$PkgPath`" /passive" -Wait -PassThru
+        # 3010 = installed, restart required
+        if ($Msi.ExitCode -notin 0, 3010) { throw "Installation failed (msiexec exit code $($Msi.ExitCode))." }
         Write-Info 'Installed HelixRT Exam Studio. Launch from the Start Menu or run: helixrt-v3 preflight'
     } else {
         New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
         Expand-Archive -LiteralPath $PkgPath -DestinationPath $InstallDir -Force
         Write-Info "Extracted portable bundle to $InstallDir"
+    }
+
+    # The VM cannot start without Windows Hypervisor Platform.
+    $WhpxScript = Get-ChildItem -Path $InstallDir, "$env:ProgramFiles\HelixRT*" -Filter 'enable-whpx.ps1' -Recurse -File -ErrorAction SilentlyContinue |
+        Select-Object -First 1 -ExpandProperty FullName
+    if ($WhpxScript) {
+        $WhpxCommand = "powershell -NoProfile -ExecutionPolicy Bypass -File `"$WhpxScript`""
         if ($EnableWhpx) {
-            $WhpxScript = Join-Path $InstallDir 'enable-whpx.ps1'
-            if (Test-Path -LiteralPath $WhpxScript) {
-                & $WhpxScript
-            }
+            Start-Process powershell.exe -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$WhpxScript`"" -Wait
+        } else {
+            Write-Info "Next, turn on Windows Hypervisor Platform (asks for administrator, then restart): $WhpxCommand"
         }
     }
 } finally {

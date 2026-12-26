@@ -1,172 +1,252 @@
 {
-  "schema_version": "helixrt.public.images/v1",
-  "catalog_revision": 2026122509,
-  "updated_at_utc": "2026-12-25T21:15:00Z",
-  "default_image_id": "hx3-systems-c-rust-x86_64",
-  "images": [
-    {
-      "id": "hx3-systems-c-rust-x86_64",
-      "name": "CS401 Systems Programming (GCC 16 + C/Assembly + Nano)",
-      "course": "CS401",
-      "version": "2026.12.1",
-      "arch": "x86_64",
-      "description": "Locked 4-vCPU SMP Linux microVM image with offline GCC C toolchain, POSIX /dev/pts/0 PTY, Landlock ABI v11, and FUSE 7.38 .hx3enc workspace.",
-      "vcpus": 4,
-      "ram_mib": 512,
-      "network_mode": "allowlist_docs",
-      "kernel": null,
-      "initramfs": {
-        "s3_key": "x86_64/hx3-systems-c-rust-2026.12.1.cpio",
-        "format": "svr4_newc_cpio",
-        "size_bytes": 6109184,
-        "sha256": "8b2eb19bb5ac1c1705277b5cfbe87f2e138f52f23e4cd5266a4fb31083d73ff0",
-        "presigned_url": null
-      },
-      "rootfs": null
-    },
-    {
-      "id": "hx3-is110-dotnet-oop-x86_64",
-      "name": "IS-110 Object-Oriented Programming (.NET 9 / C# + T-FLOP)",
-      "course": "IS-110-2027V",
-      "version": "2027.1.0",
-      "arch": "x86_64",
-      "description": "ITERON IS-110 C# / .NET SDK exam image with offline NuGet cache, StudentTests runner, and instructor-isolated .hx3enc FUSE mount.",
-      "vcpus": 4,
-      "ram_mib": 768,
-      "network_mode": "deny",
-      "kernel": null,
-      "initramfs": {
-        "s3_key": "x86_64/hx3-is110-dotnet-oop-2027.1.0.cpio",
-        "format": "svr4_newc_cpio",
-        "size_bytes": 67108864,
-        "sha256": "3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a",
-        "presigned_url": null
-      },
-      "rootfs": null
-    },
-    {
-      "id": "hx3-is125-python-ds-x86_64",
-      "name": "IS-125 Data Structures & Algorithms (Python 3.13 + Pytest)",
-      "course": "IS-125-2027V",
-      "version": "2027.1.0",
-      "arch": "x86_64",
-      "description": "Deterministic Python 3.13 + pytest algorithms environment with 1024 MiB RAM cap, offline stdlib docs mirror, and OSC-52 clipboard guard.",
-      "vcpus": 4,
-      "ram_mib": 1024,
-      "network_mode": "local_mirror_only",
-      "kernel": null,
-      "initramfs": {
-        "s3_key": "x86_64/hx3-is125-python-ds-2027.1.0.cpio",
-        "format": "svr4_newc_cpio",
-        "size_bytes": 48234496,
-        "sha256": "7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d",
-        "presigned_url": null
-      },
-      "rootfs": null
-    },
-    {
-      "id": "hx3-alpine-minimal-x86_64",
-      "name": "HelixRT Minimal Base (< 300 ms Instant-Boot BusyBox)",
-      "course": "COMMON",
-      "version": "2026.12.1",
-      "arch": "x86_64",
-      "description": "Ultra-compact 5.90 MiB stripped BusyBox + PID-1 Landlock/seccomp/FUSE microVM image for sub-300ms cold-boot verification.",
-      "vcpus": 4,
-      "ram_mib": 384,
-      "network_mode": "local_mirror_only",
-      "kernel": null,
-      "initramfs": {
-        "s3_key": "x86_64/hx3-alpine-minimal-2026.12.1.cpio",
-        "format": "svr4_newc_cpio",
-        "size_bytes": 6186598,
-        "sha256": "986352c25edc2c0dc1a311e2541016b3b3d6f5fb3ce006bf5a60863a02f40b18",
-        "presigned_url": null
-      },
-      "rootfs": null
-    },
-    {
-      "id": "hx3-systems-arm64",
-      "name": "Apple Silicon / ARM64 Systems Exam Profile (HVF / KVM)",
-      "course": "CS401",
-      "version": "2026.12.1",
-      "arch": "aarch64",
-      "description": "Real Alpine Linux 6.12 ARM64 MicroVM image with static musl PID-1 Landlock/seccomp/FUSE agent, BusyBox, and offline GCC 14 toolchain for Apple Silicon Hypervisor.framework.",
-      "vcpus": 4,
-      "ram_mib": 1024,
-      "network_mode": "allowlist_docs",
-      "kernel": {
-        "s3_key": "aarch64/Image-6.12-helixrt-arm64",
-        "format": "arm64_image",
-        "size_bytes": 34865152,
-        "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
-        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/Image-6.12-helixrt-arm64"
-      },
-      "initramfs": {
-        "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
-        "format": "svr4_newc_cpio",
-        "size_bytes": 177005056,
-        "sha256": "bd6fcd62f19585b6ee75ac8d058bc55c0e97e95840a237ebe43e83eda0717af6",
-        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/hx3-systems-arm64-2026.12.1.cpio"
-      },
-      "rootfs": null
-    },
-    {
-      "id": "hx3-rscode-x86_64",
-      "name": "RSCode (Rust VS Code v1.151) Locked IDE Profile (x86_64 KVM)",
-      "course": "CS401",
-      "version": "1.151.0.5",
-      "arch": "x86_64",
-      "description": "Offline-locked, zero-telemetry, anti-AI RSCode (VSRustium, GPUI) inside Cage Wayland kiosk over virtio-gpu 2D scanout and vm.memfd_noexec=2 Ring-0 confinement.",
-      "vcpus": 4,
-      "ram_mib": 1536,
-      "network_mode": "deny",
-      "kernel": null,
-      "initramfs": {
-        "s3_key": "x86_64/hx3-systems-c-rust-2026.12.1.cpio",
-        "format": "svr4_newc_cpio",
-        "size_bytes": 6109184,
-        "sha256": "8b2eb19bb5ac1c1705277b5cfbe87f2e138f52f23e4cd5266a4fb31083d73ff0",
-        "presigned_url": null
-      },
-      "rootfs": {
-        "s3_key": "x86_64/helixrt-ide-rscode-x86_64.ext4",
-        "format": "ext4_ro",
-        "size_bytes": 1677721600,
-        "sha256": "0b03555077147b9985d9f90989e7a64658acb60732a81dcd6c265f49bff52719",
-        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-ide-rscode-x86_64.ext4"
-      }
-    },
-    {
-      "id": "hx3-rscode-arm64",
-      "name": "RSCode (Rust VS Code v1.151) Locked IDE Profile (Apple Silicon / ARM64)",
-      "course": "CS401",
-      "version": "1.151.0.5",
-      "arch": "aarch64",
-      "description": "Offline-locked, zero-telemetry, anti-AI RSCode (VSRustium, GPUI) inside Cage Wayland kiosk on real Alpine Linux 6.12 ARM64 for Apple Silicon Hypervisor.framework.",
-      "vcpus": 4,
-      "ram_mib": 1536,
-      "network_mode": "deny",
-      "kernel": {
-        "s3_key": "aarch64/Image-6.12-helixrt-arm64",
-        "format": "arm64_image",
-        "size_bytes": 34865152,
-        "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
-        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/Image-6.12-helixrt-arm64"
-      },
-      "initramfs": {
-        "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
-        "format": "svr4_newc_cpio",
-        "size_bytes": 177005056,
-        "sha256": "bd6fcd62f19585b6ee75ac8d058bc55c0e97e95840a237ebe43e83eda0717af6",
-        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/hx3-systems-arm64-2026.12.1.cpio"
-      },
-      "rootfs": {
-        "s3_key": "aarch64/helixrt-ide-rscode-arm64.ext4",
-        "format": "ext4_ro",
-        "size_bytes": 1677721600,
-        "sha256": "bdc2a0db7e6452cf4d0e6fb5c0bd10817e7aebf55e8bad7eb83563f6008a3de0",
-        "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-ide-rscode-arm64.ext4"
-      }
-    }
-  ]
+ "schema_version": "helixrt.public.images/v1",
+ "catalog_revision": 2026122610,
+ "updated_at_utc": "2026-12-26T22:13:10Z",
+ "default_image_id": "hx3-systems-c-rust-x86_64",
+ "images": [
+  {
+   "id": "hx3-systems-c-rust-x86_64",
+   "name": "CS401 Systems Programming (GCC 16 + C/Assembly + Nano)",
+   "course": "CS401",
+   "version": "2026.12.1",
+   "arch": "x86_64",
+   "description": "Locked 4-vCPU SMP Linux microVM image with offline GCC C toolchain, POSIX /dev/pts/0 PTY, Landlock ABI v11, and FUSE 7.38 .hx3enc workspace.",
+   "vcpus": 4,
+   "ram_mib": 1024,
+   "network_mode": "allowlist_docs",
+   "kernel": {
+    "s3_key": "x86_64/vmlinuz-6.12-helixrt-x86_64",
+    "format": "bzimage",
+    "size_bytes": 11768832,
+    "sha256": "c45fdd18938a21fb3278fa79edc3794431cb49d3e52538ba7aaebb298379d1f2",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
+   },
+   "initramfs": {
+    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.1.cpio",
+    "format": "svr4_newc_cpio",
+    "size_bytes": 189024768,
+    "sha256": "a74665f166ce1f63983e041cdd448bc04ad63624c4fe122f570a6bf0d6098cd7",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-x86_64-2026.12.1.cpio"
+   },
+   "rootfs": null
+  },
+  {
+   "id": "hx3-is110-dotnet-oop-x86_64",
+   "name": "IS-110 Objektorientert programmering (C#, .NET 10)",
+   "course": "IS-110-2027V",
+   "version": "2027.1.0",
+   "arch": "x86_64",
+   "description": "RSCode and the .NET SDK used by the IS-110 assignment checks. No internet access.",
+   "vcpus": 4,
+   "ram_mib": 1536,
+   "network_mode": "deny",
+   "kernel": {
+    "s3_key": "x86_64/vmlinuz-6.12-helixrt-x86_64",
+    "format": "bzimage",
+    "size_bytes": 11768832,
+    "sha256": "c45fdd18938a21fb3278fa79edc3794431cb49d3e52538ba7aaebb298379d1f2",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
+   },
+   "initramfs": {
+    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.1.cpio",
+    "format": "svr4_newc_cpio",
+    "size_bytes": 189024768,
+    "sha256": "a74665f166ce1f63983e041cdd448bc04ad63624c4fe122f570a6bf0d6098cd7",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-x86_64-2026.12.1.cpio"
+   },
+   "rootfs": {
+    "s3_key": "x86_64/helixrt-is110-x86_64.squashfs",
+    "format": "squashfs",
+    "size_bytes": 671657984,
+    "sha256": "b59a08ec13d1f0b871eb22df371e61a011447b2c8ed670a81476f38fafa333ab",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/helixrt-is110-x86_64.squashfs"
+   }
+  },
+  {
+   "id": "hx3-is110-dotnet-oop-arm64",
+   "name": "IS-110 Objektorientert programmering (C#, .NET 10)",
+   "course": "IS-110-2027V",
+   "version": "2027.1.0",
+   "arch": "aarch64",
+   "description": "RSCode and the .NET SDK used by the IS-110 assignment checks. No internet access.",
+   "vcpus": 4,
+   "ram_mib": 1536,
+   "network_mode": "deny",
+   "kernel": {
+    "s3_key": "aarch64/Image-6.12-helixrt-arm64",
+    "format": "arm64_image",
+    "size_bytes": 34865152,
+    "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
+   },
+   "initramfs": {
+    "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
+    "format": "svr4_newc_cpio",
+    "size_bytes": 177040384,
+    "sha256": "214acc206a80ce3ccaa3bb89917049ef0ea829552b6f24bb5a16ba3c3f63e00e",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-arm64-2026.12.1.cpio"
+   },
+   "rootfs": {
+    "s3_key": "aarch64/helixrt-is110-arm64.squashfs",
+    "format": "squashfs",
+    "size_bytes": 660611072,
+    "sha256": "9d39bf6c1933756805ba84058e1fa0a52074ed79ea01d371ba5eaa3decd5ae51",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/helixrt-is110-arm64.squashfs"
+   }
+  },
+  {
+   "id": "hx3-is125-python-ds-x86_64",
+   "name": "IS-125 Introduksjon til KI og Data Science (Python 3.12)",
+   "course": "IS-125-2027V",
+   "version": "2027.1.0",
+   "arch": "x86_64",
+   "description": "RSCode, Python and the packages used by the IS-125 assignment checks. No internet access.",
+   "vcpus": 4,
+   "ram_mib": 1536,
+   "network_mode": "deny",
+   "kernel": {
+    "s3_key": "x86_64/vmlinuz-6.12-helixrt-x86_64",
+    "format": "bzimage",
+    "size_bytes": 11768832,
+    "sha256": "c45fdd18938a21fb3278fa79edc3794431cb49d3e52538ba7aaebb298379d1f2",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
+   },
+   "initramfs": {
+    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.1.cpio",
+    "format": "svr4_newc_cpio",
+    "size_bytes": 189024768,
+    "sha256": "a74665f166ce1f63983e041cdd448bc04ad63624c4fe122f570a6bf0d6098cd7",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-x86_64-2026.12.1.cpio"
+   },
+   "rootfs": {
+    "s3_key": "x86_64/helixrt-is125-x86_64.squashfs",
+    "format": "squashfs",
+    "size_bytes": 598487040,
+    "sha256": "dfe107be46bd467af8ef8cd011a550c88c16bd748db87d72ca7a60f04dea964f",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/helixrt-is125-x86_64.squashfs"
+   }
+  },
+  {
+   "id": "hx3-is125-python-ds-arm64",
+   "name": "IS-125 Introduksjon til KI og Data Science (Python 3.12)",
+   "course": "IS-125-2027V",
+   "version": "2027.1.0",
+   "arch": "aarch64",
+   "description": "RSCode, Python and the packages used by the IS-125 assignment checks. No internet access.",
+   "vcpus": 4,
+   "ram_mib": 1536,
+   "network_mode": "deny",
+   "kernel": {
+    "s3_key": "aarch64/Image-6.12-helixrt-arm64",
+    "format": "arm64_image",
+    "size_bytes": 34865152,
+    "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
+   },
+   "initramfs": {
+    "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
+    "format": "svr4_newc_cpio",
+    "size_bytes": 177040384,
+    "sha256": "214acc206a80ce3ccaa3bb89917049ef0ea829552b6f24bb5a16ba3c3f63e00e",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-arm64-2026.12.1.cpio"
+   },
+   "rootfs": {
+    "s3_key": "aarch64/helixrt-is125-arm64.squashfs",
+    "format": "squashfs",
+    "size_bytes": 591679488,
+    "sha256": "942ad226f3d8bcb322192386f089cf40bf41359ba96858f57a9f0908a0122753",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/helixrt-is125-arm64.squashfs"
+   }
+  },
+  {
+   "id": "hx3-systems-arm64",
+   "name": "Apple Silicon / ARM64 Systems Exam Profile (HVF / KVM)",
+   "course": "CS401",
+   "version": "2026.12.1",
+   "arch": "aarch64",
+   "description": "Real Alpine Linux 6.12 ARM64 MicroVM image with static musl PID-1 Landlock/seccomp/FUSE agent, BusyBox, and offline GCC 14 toolchain for Apple Silicon Hypervisor.framework.",
+   "vcpus": 4,
+   "ram_mib": 1024,
+   "network_mode": "allowlist_docs",
+   "kernel": {
+    "s3_key": "aarch64/Image-6.12-helixrt-arm64",
+    "format": "arm64_image",
+    "size_bytes": 34865152,
+    "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
+   },
+   "initramfs": {
+    "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
+    "format": "svr4_newc_cpio",
+    "size_bytes": 177040384,
+    "sha256": "214acc206a80ce3ccaa3bb89917049ef0ea829552b6f24bb5a16ba3c3f63e00e",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-arm64-2026.12.1.cpio"
+   },
+   "rootfs": null
+  },
+  {
+   "id": "hx3-rscode-x86_64",
+   "name": "RSCode (Rust VS Code v1.151) Locked IDE Profile (x86_64 KVM)",
+   "course": "CS401",
+   "version": "1.151.0.5",
+   "arch": "x86_64",
+   "description": "Offline-locked, zero-telemetry, anti-AI RSCode (VSRustium, GPUI) inside Cage Wayland kiosk over virtio-gpu 2D scanout and vm.memfd_noexec=2 Ring-0 confinement.",
+   "vcpus": 4,
+   "ram_mib": 1536,
+   "network_mode": "deny",
+   "kernel": {
+    "s3_key": "x86_64/vmlinuz-6.12-helixrt-x86_64",
+    "format": "bzimage",
+    "size_bytes": 11768832,
+    "sha256": "c45fdd18938a21fb3278fa79edc3794431cb49d3e52538ba7aaebb298379d1f2",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
+   },
+   "initramfs": {
+    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.1.cpio",
+    "format": "svr4_newc_cpio",
+    "size_bytes": 189024768,
+    "sha256": "a74665f166ce1f63983e041cdd448bc04ad63624c4fe122f570a6bf0d6098cd7",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-x86_64-2026.12.1.cpio"
+   },
+   "rootfs": {
+    "s3_key": "x86_64/helixrt-ide-rscode-x86_64.ext4",
+    "format": "ext4_ro",
+    "size_bytes": 1677721600,
+    "sha256": "0b03555077147b9985d9f90989e7a64658acb60732a81dcd6c265f49bff52719",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-ide-rscode-x86_64.ext4"
+   }
+  },
+  {
+   "id": "hx3-rscode-arm64",
+   "name": "RSCode (Rust VS Code v1.151) Locked IDE Profile (Apple Silicon / ARM64)",
+   "course": "CS401",
+   "version": "1.151.0.5",
+   "arch": "aarch64",
+   "description": "Offline-locked, zero-telemetry, anti-AI RSCode (VSRustium, GPUI) inside Cage Wayland kiosk on real Alpine Linux 6.12 ARM64 for Apple Silicon Hypervisor.framework.",
+   "vcpus": 4,
+   "ram_mib": 1536,
+   "network_mode": "deny",
+   "kernel": {
+    "s3_key": "aarch64/Image-6.12-helixrt-arm64",
+    "format": "arm64_image",
+    "size_bytes": 34865152,
+    "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
+   },
+   "initramfs": {
+    "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
+    "format": "svr4_newc_cpio",
+    "size_bytes": 177040384,
+    "sha256": "214acc206a80ce3ccaa3bb89917049ef0ea829552b6f24bb5a16ba3c3f63e00e",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-arm64-2026.12.1.cpio"
+   },
+   "rootfs": {
+    "s3_key": "aarch64/helixrt-ide-rscode-arm64.ext4",
+    "format": "ext4_ro",
+    "size_bytes": 1677721600,
+    "sha256": "bdc2a0db7e6452cf4d0e6fb5c0bd10817e7aebf55e8bad7eb83563f6008a3de0",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-ide-rscode-arm64.ext4"
+   }
+  }
+ ]
 }
