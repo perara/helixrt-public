@@ -1,27 +1,35 @@
 # helixrt-public — HelixRT Studio Student Downloads & Config
 
-Official **public** download site for the **HelixRT Studio student desktop application** (Linux, Windows, and macOS) and its Ed25519-signed configuration manifests.
+Official **public** download site for the **HelixRT Studio student desktop application** (Linux, Windows, and macOS) and its Ed25519-signed configuration manifests. The installers themselves are checked with SHA-256 checksums, not a signature.
 
 1. **Student Download Portal (GitHub Pages)**: **`https://perara.github.io/helixrt-public/`**
-   - OS auto-detection (Linux, Windows, macOS), pre-flight instructions, exam environment catalog, and download verification.
+   - OS auto-detection (Linux, Windows, macOS), setup instructions, course image catalog, and download verification.
    - Verified one-line installers:
      - **Linux & macOS:** `curl -fsSL https://perara.github.io/helixrt-public/install.sh | bash`
      - **Windows (PowerShell):** `irm https://perara.github.io/helixrt-public/install.ps1 | iex`
 2. **Student Client Releases**: **`https://github.com/perara/helixrt-public/releases`**
-   - Compiled HelixRT Studio installers (`.deb`, portable `.tar.gz`, `.msi`/`.zip`, `.dmg`/`.tar.gz`) and unified `SHA256SUMS`.
+   - Compiled HelixRT Studio installers (`.deb`, portable `.tar.gz`, `.msi`/`.zip`, `.dmg`/`.tar.gz`) and unified `SHA256SUMS`, listed in `releases/latest.json` (not signed).
 3. **Signed Client Configuration**:
    - `config/runtime-config.json` + `.sig` (`helixrt.public.runtime/v1`)
    - `config/images-catalog.json` + `.sig` (`helixrt.public.images/v1`)
    - `channels/stable.json` & `channels/exam-lockdown.json` + `.sig`
-   - `releases/latest.json` (`helixrt.public.releases/v1`)
 
-## Status of 0.3.1
+## Status of 2026.12.27.1308
 
 - No ITERON course server exists yet, so students cannot sign in, fetch assignments or hand in work.
-- Tested on Linux (x86_64) and on an Apple Silicon Mac.
-- Windows: the app opens, but the Linux environment does not start in our tests. Not ready for coursework.
-- Intel Mac and ARM64 Linux: built, but not run on real computers.
+- Tested against a test server on Linux (x86_64), on an Apple Silicon Mac and on a Windows 11 laptop with an AMD processor.
+- Windows with an Intel processor, and ARM64 Linux: built, but not run on real computers.
+- Intel Mac: not ready. We expect that the course environment does not start there.
+- [Git](https://git-scm.com/downloads) must be installed. HelixRT uses it to fetch and hand in assignments.
 - The apps are not signed by Apple or Microsoft.
+
+## Uninstall
+
+Hand in your work first. Removing the app does not remove work that is saved on the computer.
+
+- **Windows:** Settings, Apps, Installed apps, HelixRT, Uninstall. For the portable version, delete `%LOCALAPPDATA%\Programs\HelixRT`. Do not delete `%LOCALAPPDATA%\HelixRT`: work you have not handed in is stored there.
+- **Mac:** move HelixRT Studio from Applications to the Trash.
+- **Linux:** `sudo apt remove helixrt-studio`, or delete `~/.local/bin/helixrt-v3` if you used the portable version.
 
 ## Pinned Ed25519 Root Public Key
 

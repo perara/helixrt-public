@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HelixRT Studio — Student Exam Desktop App</title>
-  <meta name="description" content="Download HelixRT Studio for Linux, Windows, and macOS. Fast, accessible, hardware-isolated exam environment for students — 1.01 MiB installer, zero WebKit bloat.">
-  <meta property="og:title" content="HelixRT Studio — Student Exam Desktop App">
-  <meta property="og:description" content="Download the native HelixRT Studio desktop app for Linux, Windows, and macOS to run your course exams securely.">
+  <title>HelixRT Studio — Course work on your own computer</title>
+  <meta name="description" content="Download HelixRT Studio for Linux, Windows, and macOS. Open course assignments, work in a ready-made programming environment and hand in, on your own computer.">
+  <meta property="og:title" content="HelixRT Studio — Course work on your own computer">
+  <meta property="og:description" content="Open course assignments, work in a ready-made programming environment and hand in, on your own computer.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://perara.github.io/helixrt-public/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -25,7 +25,7 @@
         <a href="#download">Download</a>
         <a href="#quickstart">Quick Start</a>
         <a href="#requirements">Requirements</a>
-        <a href="#catalog">Exam Environments</a>
+        <a href="#catalog">Course images</a>
         <a href="#verify">Verify</a>
       </nav>
       <div class="header-actions">
@@ -44,25 +44,23 @@
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="dot" aria-hidden="true"></span>
-            <span id="release-badge">Release v0.3.1 · Verified Student Client</span>
+            <span id="release-badge">Release v2026.12.27.1308 · for students</span>
           </p>
-          <h1>Fast, secure Linux exams right on your laptop.</h1>
+          <h1>Course work, ready to run on your own computer.</h1>
           <p class="lead">
             Download <strong>HelixRT Studio</strong> for <strong>Linux</strong>, <strong>Windows</strong>, or <strong>macOS</strong>.
-            Take your programming courses and exams inside an isolated Linux environment at near-native speed —
-            accessible, lightweight, and verified before launch.
+            Open an assignment, work in a ready-made programming environment, and hand in, all in one app.
+            Your work is saved encrypted on your own computer.
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#download">Download HelixRT Studio</a>
-            <a class="btn btn-secondary" href="#quickstart">Pre-Flight &amp; Setup</a>
+            <a class="btn btn-secondary" href="#quickstart">Setup</a>
           </div>
           <p><strong>No course server is connected yet.</strong> You can install the app and check your computer now. Signing in and handing in work opens later; your teacher will tell you when.</p>
           <p class="hero-meta">
             <span>Free for Students &amp; Personal Learning</span>
             <span aria-hidden="true">·</span>
-            <span>Zero WebKit / Electron</span>
-            <span aria-hidden="true">·</span>
-            <span>WCAG 2.1 AA</span>
+            <span>Every download is checked</span>
           </p>
         </div>
 
@@ -80,12 +78,12 @@
 
           <div id="panel-linux" class="tabpanel" role="tabpanel" aria-labelledby="tab-linux">
             <div class="dl-primary">
-              <a id="dl-linux-deb" class="btn btn-primary btn-block" href="https://github.com/perara/helixrt-public/releases/tag/v0.3.1">
-                Download .deb (x86_64) — 1.01 MiB
+              <a id="dl-linux-deb" class="btn btn-primary btn-block" href="https://github.com/perara/helixrt-public/releases/tag/v2026.12.27.1308">
+                Download .deb (x86_64) — 1.12 MiB
               </a>
               <div class="dl-links">
-                <a id="dl-linux-portable" href="https://github.com/perara/helixrt-public/releases/tag/v0.3.1">Portable .tar.gz</a>
-                <a id="dl-linux-arm64" href="https://github.com/perara/helixrt-public/releases/tag/v0.3.1">ARM64 .deb</a>
+                <a id="dl-linux-portable" href="https://github.com/perara/helixrt-public/releases/tag/v2026.12.27.1308">Portable .tar.gz</a>
+                <a id="dl-linux-arm64" href="https://github.com/perara/helixrt-public/releases/tag/v2026.12.27.1308">ARM64 .deb</a>
               </div>
             </div>
             <label class="cmd-label" for="cmd-linux">One-line verified installer</label>
@@ -93,16 +91,16 @@
               <code id="cmd-linux">curl -fsSL https://perara.github.io/helixrt-public/install.sh | bash</code>
               <button class="copy-btn" type="button" data-copy-target="cmd-linux" aria-label="Copy Linux install command">Copy</button>
             </div>
-            <p class="hint">Uses hardware virtualization (<code>/dev/kvm</code>). Check readiness with <code>helixrt-v3 preflight</code>.</p>
+            <p class="hint">Uses hardware virtualization (<code>/dev/kvm</code>).</p>
           </div>
 
           <div id="panel-windows" class="tabpanel" role="tabpanel" aria-labelledby="tab-windows" hidden>
             <div class="dl-primary">
-              <a id="dl-win-msi" class="btn btn-primary btn-block" href="https://github.com/perara/helixrt-public/releases/tag/v0.3.1">
+              <a id="dl-win-msi" class="btn btn-primary btn-block" href="https://github.com/perara/helixrt-public/releases/tag/v2026.12.27.1308">
                 Download Windows Installer (.msi)
               </a>
               <div class="dl-links">
-                <a id="dl-win-zip" href="https://github.com/perara/helixrt-public/releases/tag/v0.3.1">Portable .zip</a>
+                <a id="dl-win-zip" href="https://github.com/perara/helixrt-public/releases/tag/v2026.12.27.1308">Portable .zip</a>
                 <a href="https://github.com/perara/helixrt-public/blob/main/docs/WHPX-WINDOWS.md" rel="noopener">WHPX Setup Guide</a>
               </div>
             </div>
@@ -111,17 +109,17 @@
               <code id="cmd-windows">irm https://perara.github.io/helixrt-public/install.ps1 | iex</code>
               <button class="copy-btn" type="button" data-copy-target="cmd-windows" aria-label="Copy Windows install command">Copy</button>
             </div>
-            <p class="hint"><strong>Windows is not ready for coursework yet.</strong> The app opens, but the Linux environment does not start in our tests. Please wait for the next release.</p>
+            <p class="hint">Turn on Windows Hypervisor Platform before the first start, and install <a href="https://git-scm.com/downloads/win" rel="noopener">Git for Windows</a>. The app is not signed by Microsoft yet, so Windows may warn you.</p>
           </div>
 
           <div id="panel-macos" class="tabpanel" role="tabpanel" aria-labelledby="tab-macos" hidden>
             <div class="dl-primary">
-              <a id="dl-mac-arm64" class="btn btn-primary btn-block" href="https://github.com/perara/helixrt-public/releases/tag/v0.3.1">
+              <a id="dl-mac-arm64" class="btn btn-primary btn-block" href="https://github.com/perara/helixrt-public/releases/tag/v2026.12.27.1308">
                 Download Apple Silicon (.dmg)
               </a>
               <div class="dl-links">
-                <a id="dl-mac-x86" href="https://github.com/perara/helixrt-public/releases/tag/v0.3.1">Intel Mac (.dmg)</a>
-                <a id="dl-mac-tar" href="https://github.com/perara/helixrt-public/releases/tag/v0.3.1">Portable .tar.gz</a>
+                <a id="dl-mac-x86" href="https://github.com/perara/helixrt-public/releases/tag/v2026.12.27.1308">Intel Mac (.dmg)</a>
+                <a id="dl-mac-tar" href="https://github.com/perara/helixrt-public/releases/tag/v2026.12.27.1308">Portable .tar.gz</a>
               </div>
             </div>
             <label class="cmd-label" for="cmd-macos">One-line verified installer</label>
@@ -129,7 +127,7 @@
               <code id="cmd-macos">curl -fsSL https://perara.github.io/helixrt-public/install.sh | bash</code>
               <button class="copy-btn" type="button" data-copy-target="cmd-macos" aria-label="Copy macOS install command">Copy</button>
             </div>
-            <p class="hint">Tested on an Apple Silicon Mac. The Intel version has not been tested on a real Mac. The app is not signed by Apple yet, so macOS may block a downloaded .dmg the first time. If it does, open <strong>System Settings, Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>.</p>
+            <p class="hint">Tested on an Apple Silicon Mac. <strong>The Intel version is not ready:</strong> we expect that the course environment does not start there. The app is not signed by Apple yet, so macOS may block a downloaded .dmg the first time. If it does, open <strong>System Settings, Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>.</p>
           </div>
 
           <div class="card-foot">
@@ -141,20 +139,18 @@
 
     <section class="metrics" aria-label="App highlights">
       <div class="container metrics-grid">
-        <div class="metric"><strong>1.01 MiB</strong><span>Linux .deb installer</span></div>
-        <div class="metric"><strong>2.42 MiB</strong><span>Native desktop binary</span></div>
+        <div class="metric"><strong>1.12 MiB</strong><span>Linux .deb installer</span></div>
+        <div class="metric"><strong>2.70 MiB</strong><span>Native desktop binary</span></div>
         <div class="metric"><strong>3 OSes</strong><span>Linux · Win · macOS</span></div>
-        <div class="metric"><strong>&lt; 220 ms</strong><span>Instant exam boot</span></div>
-        <div class="metric"><strong>0</strong><span>WebKit / Electron bloat</span></div>
-        <div class="metric"><strong>WCAG 2.1</strong><span>AA accessible UI</span></div>
+        <div class="metric"><strong>About 900 MB</strong><span>Download the first time you open a course</span></div>
       </div>
     </section>
 
     <section id="quickstart" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Get ready for your exam in 3 steps</h2>
-          <p>Install once before exam day, confirm hardware readiness, and sign in with the course link provided by your instructor.</p>
+          <h2>Get ready in 3 steps</h2>
+          <p>Install once, confirm hardware readiness, and sign in with the course link provided by your instructor.</p>
         </div>
         <div class="grid-3">
           <article class="card">
@@ -164,8 +160,8 @@
           </article>
           <article class="card">
             <span class="badge">Step 2</span>
-            <h3>Run pre-flight check</h3>
-            <p>Run <code>helixrt-v3 preflight</code> to verify virtualization, disk space, and display readiness ahead of time — no surprises on exam day.</p>
+            <h3>Turn on virtualization</h3>
+            <p>On Windows, turn on Windows Hypervisor Platform and restart (<a href="https://github.com/perara/helixrt-public/blob/main/docs/WHPX-WINDOWS.md" rel="noopener">setup guide</a>). A Mac needs nothing. Linux needs access to <code>/dev/kvm</code>.</p>
           </article>
           <article class="card">
             <span class="badge">Step 3</span>
@@ -180,7 +176,7 @@
       <div class="container">
         <div class="section-head">
           <h2>System requirements</h2>
-          <p>Runs natively on standard student laptops with hardware virtualization enabled (no VirtualBox or QEMU needed).</p>
+          <p>Runs natively on standard student laptops with hardware virtualization turned on. Set aside about 1 GB of disk space for each course. <a href="https://git-scm.com/downloads" rel="noopener">Git</a> must be installed.</p>
         </div>
         <div class="grid-3">
           <article class="card">
@@ -196,7 +192,7 @@
             <span class="badge">Windows</span>
             <h3>Windows 10 / 11 (x86_64)</h3>
             <ul class="check-list">
-              <li><strong>Not ready for coursework yet.</strong> The Linux environment does not start in our tests.</li>
+              <li>Tested on Windows 11 with an AMD processor.</li>
               <li><strong>Windows Hypervisor Platform (<code>WHPX</code>)</strong> enabled.</li>
               <li>Includes <code>enable-whpx.ps1</code> helper and step-by-step <a href="https://github.com/perara/helixrt-public/blob/main/docs/WHPX-WINDOWS.md" rel="noopener">WHPX setup guide</a>.</li>
               <li>At least 4 GiB RAM recommended (restart once after enabling WHPX).</li>
@@ -204,10 +200,10 @@
           </article>
           <article class="card">
             <span class="badge">macOS</span>
-            <h3>Apple Silicon &amp; Intel</h3>
+            <h3>Apple Silicon</h3>
             <ul class="check-list">
               <li>Uses built-in Apple <code>Hypervisor.framework</code> (no admin setup required).</li>
-              <li>Supports both M-series (<code>arm64</code>) and Intel (<code>x86_64</code>) Macs.</li>
+              <li>M-series (<code>arm64</code>) Macs. <strong>Intel Macs are not ready yet.</strong></li>
               <li>At least 4 GiB RAM recommended.</li>
             </ul>
           </article>
@@ -218,12 +214,12 @@
     <section id="catalog" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Course exam environments</h2>
-          <p>Signed environment catalog loaded from <a href="./config/images-catalog.json"><code>config/images-catalog.json</code></a>. HelixRT Studio verifies every SHA-256 digest before starting.</p>
+          <h2>Course images</h2>
+          <p>The list is signed and comes from <a href="./config/images-catalog.json"><code>config/images-catalog.json</code></a>. HelixRT Studio checks every file before it starts.</p>
         </div>
         <div id="image-catalog" class="catalog-grid" aria-live="polite">
           <article class="card catalog-card">
-            <h3>Loading exam environment catalog…</h3>
+            <h3>Loading the course images…</h3>
             <p class="muted">If JavaScript is disabled, inspect <a href="./config/images-catalog.json">config/images-catalog.json</a> directly.</p>
           </article>
         </div>
@@ -234,7 +230,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Verify your download</h2>
-          <p>Check that your installer and course configuration match our published checksums and pinned Ed25519 root public key.</p>
+          <p>Check your installer against the published SHA-256 checksums. The course configuration is signed with the Ed25519 key below, and HelixRT checks that signature itself.</p>
         </div>
         <div class="grid-2">
           <div class="card">
@@ -259,7 +255,7 @@
               <button class="copy-btn" type="button" data-copy-target="cmd-verify-sha" aria-label="Copy SHA-256 verification command">Copy</button>
             </div>
             <div class="cmd-box">
-              <code id="cmd-verify-slsa">curl -fsSLO https://github.com/perara/helixrt-public/releases/download/v0.3.1/SHA256SUMS</code>
+              <code id="cmd-verify-slsa">curl -fsSLO https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/SHA256SUMS</code>
               <button class="copy-btn" type="button" data-copy-target="cmd-verify-slsa" aria-label="Copy SHA256SUMS download command">Copy</button>
             </div>
             <p class="hint">On macOS use <code>shasum -a 256 -c SHA256SUMS</code>; on Windows use <code>Get-FileHash -Algorithm SHA256</code>.</p>
@@ -272,7 +268,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>HelixRT Studio</strong> — Student exam desktop app for Linux, Windows &amp; macOS.
+        <strong>HelixRT Studio</strong> — Desktop app for students, for Linux, Windows &amp; macOS.
         <p class="muted small">Copyright © 2026 Per-Arne Andersen. Free for students, personal learning &amp; authorized use. <a href="./LICENSE">License</a> · <a href="./THIRD_PARTY_LICENSES.md">Third-party notices</a>.</p>
       </div>
       <div class="footer-links">

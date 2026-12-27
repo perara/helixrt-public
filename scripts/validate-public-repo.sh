@@ -4,7 +4,7 @@
 # Verifies:
 #   1. All JSON files parse cleanly & match required schema keys
 #   2. All 4 detached Ed25519 `.sig` files are valid 128-hex lowercase signatures
-#      (and cryptographically verified via `helixrt-v3 images list` when available)
+#      that verify against the pinned key
 #   3. All YAML workflows parse cleanly via PyYAML
 #   4. `install.sh` passes `bash -n` and `--dry-run` against the staged `_site/`
 #   5. Full local HTTP smoke test of the assembled GitHub Pages `_site/`
@@ -106,26 +106,17 @@ do
 done
 echo "[PASS] All 4 detached Ed25519 .sig files present and 128-hex lowercase"
 
-HELIXRT_BIN=""
-for cand in \
-    "${HELIXRT_V3_BIN:-}" \
-    "/home/per/projects/helixrt/v3/target/release/helixrt-v3" \
-    "/home/per/projects/helixrt/v3/target/debug/helixrt-v3"
-do
-    if [ -n "${cand}" ] && [ -x "${cand}" ]; then
-        HELIXRT_BIN="${cand}"
-        break
-    fi
-done
-if [ -n "${HELIXRT_BIN}" ]; then
-    HELIXRT_PUBLIC_CONFIG="${REPO_ROOT}" \
-    HELIXRT_PUBLIC_CONFIG_PUBKEY_HEX="${PINNED_PUBKEY}" \
-    HELIXRT_REQUIRE_MANIFEST_SIG=1 \
-    "${HELIXRT_BIN}" images list >/dev/null
-    echo "[PASS] Cryptographic Ed25519 verification passed via helixrt-v3 images list"
-else
-    echo "[SKIP] helixrt-v3 binary not present; format check passed"
-fi
+python3 - "${REPO_ROOT}" "${PINNED_PUBKEY}" <<'PY'
+import sys
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+root, pinned = sys.argv[1:3]
+key = Ed25519PublicKey.from_public_bytes(bytes.fromhex(pinned))
+for rel in ("config/runtime-config.json", "config/images-catalog.json", "channels/stable.json", "channels/exam-lockdown.json"):
+    path = f"{root}/{rel}"
+    # Raises InvalidSignature, which fails the script.
+    key.verify(bytes.fromhex(open(path + ".sig").read().strip()), open(path, "rb").read())
+PY
+echo "[PASS] All 4 signatures verify against the pinned key"
 
 echo "=== [3/5] Workflow YAML & installer syntax checks ==="
 python3 - "${REPO_ROOT}/.github/workflows" <<'PY'
@@ -139,6 +130,16 @@ for fn in sorted(os.listdir(wdir)):
         count += 1
 print(f"[PASS] {count} GitHub Actions workflow YAML file(s) parsed cleanly")
 PY
+# `irm ... | iex` reads a byte order mark or a non-ASCII character as code, so allow neither.
+if LC_ALL=C grep -qP '[^\x00-\x7F]' "${REPO_ROOT}/install.ps1"; then
+    echo "[FAIL] install.ps1 must be plain ASCII without a byte order mark" >&2
+    exit 1
+fi
+if command -v pwsh >/dev/null 2>&1; then
+    PS1="${REPO_ROOT}/install.ps1" pwsh -NoProfile -NonInteractive -Command '$ErrorActionPreference = "Stop"; [void][scriptblock]::Create([IO.File]::ReadAllText($env:PS1))' ||
+        { echo "[FAIL] install.ps1 does not parse" >&2; exit 1; }
+    echo "[PASS] install.ps1 parses in PowerShell"
+fi
 bash -n "${REPO_ROOT}/install.sh"
 bash -n "${REPO_ROOT}/scripts/validate-public-repo.sh"
 echo "[PASS] install.sh and validate-public-repo.sh passed bash -n"

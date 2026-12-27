@@ -12,17 +12,13 @@ Or download `helixrt-studio_<version>_windows_x86_64.msi` / `.zip` directly from
 
 ## 2. Enable Windows Hypervisor Platform (`WHPX`)
 
-If `helixrt-v3 preflight` reports WHPX is disabled, run the bundled `enable-whpx.ps1` script or open **PowerShell as Administrator**:
+Run the bundled `enable-whpx.ps1` script (the installer prints the exact command), or open **PowerShell as Administrator**:
 
 ```powershell
 Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -NoRestart
 ```
 
-Restart Windows once, then verify:
-
-```powershell
-helixrt-v3 preflight
-```
+Restart Windows once, then open HelixRT Studio from the Start Menu.
 
 ## 3. Troubleshooting
 

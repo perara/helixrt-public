@@ -1,6 +1,6 @@
-﻿<#
+<#
 .SYNOPSIS
-    HelixRT v3 — Verified Windows x86_64 Installer
+    HelixRT v3 - Verified Windows x86_64 Installer
 
 .DESCRIPTION
     Downloads the official HelixRT v3 release from GitHub Releases (indexed by
@@ -16,7 +16,7 @@ param(
     [string]$ReleasesUrl = 'https://perara.github.io/helixrt-public/releases/latest.json',
     [string]$Version = '',
     [ValidateSet('auto', 'msi', 'zip')][string]$Method = 'auto',
-    [string]$InstallDir = "$env:LOCALAPPDATA\HelixRT",
+    [string]$InstallDir = "$env:LOCALAPPDATA\Programs\HelixRT",
     [switch]$EnableWhpx,
     [switch]$DryRun
 )
@@ -47,7 +47,7 @@ Write-Info "Resolved $($Manifest.tag): $($Artifact.filename) ($($Artifact.kind))
 Write-Info "Download URL: $($Artifact.url)"
 
 if ($DryRun) {
-    Write-Info 'Dry run complete — no files downloaded or modified.'
+    Write-Info 'Dry run complete - no files downloaded or modified.'
     return
 }
 
@@ -87,11 +87,16 @@ try {
         $Msi = Start-Process msiexec.exe -ArgumentList "/i `"$PkgPath`" /passive" -Wait -PassThru
         # 3010 = installed, restart required
         if ($Msi.ExitCode -notin 0, 3010) { throw "Installation failed (msiexec exit code $($Msi.ExitCode))." }
-        Write-Info 'Installed HelixRT Exam Studio. Launch from the Start Menu or run: helixrt-v3 preflight'
+        Write-Info 'Installed HelixRT Studio. Open it from the Start Menu.'
     } else {
         New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
         Expand-Archive -LiteralPath $PkgPath -DestinationPath $InstallDir -Force
         Write-Info "Extracted portable bundle to $InstallDir"
+    }
+
+    # HelixRT fetches and hands in assignments with Git.
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+        Write-Info 'Git is missing. Install it before you open an assignment: winget install --id Git.Git -e'
     }
 
     # The VM cannot start without Windows Hypervisor Platform.

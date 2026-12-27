@@ -8,7 +8,7 @@ Please report security issues privately via GitHub Security Advisories on **`htt
 
 ## Pinned Ed25519 Manifest Root Key
 
-Official `helixrt-public` client runtime configs, channel overrides, and exam environment catalogs are signed with:
+Official `helixrt-public` client runtime configs, channel overrides, and course image catalogs are signed with:
 
 ```text
 032a1fd0cccd7796cb68f0384810b6c2defabb8f03786c78301ec00ed08fc05c

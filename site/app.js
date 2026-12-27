@@ -158,7 +158,7 @@
     .then((rel) => {
       if (!rel || rel.schema_version !== "helixrt.public.releases/v1") return;
       const badge = document.getElementById("release-badge");
-      if (badge && rel.tag) badge.textContent = `Release ${rel.tag} · Ed25519 Signed`;
+      if (badge && rel.tag) badge.textContent = `Release ${rel.tag}`;
       const allLink = document.getElementById("all-releases-link");
       if (allLink && rel.release_url) allLink.href = rel.release_url;
       const pubkey = document.getElementById("pubkey-hex");

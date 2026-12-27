@@ -43,6 +43,9 @@ jobs:
           PY
           fi
 
+      - name: Install validation dependency
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-yaml python3-cryptography curl
+
       - name: Validate public repo
         run: ./scripts/validate-public-repo.sh
 

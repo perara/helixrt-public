@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install validation dependency
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-yaml curl
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends python3-yaml python3-cryptography curl
 
       - name: Validate JSON, schemas, signatures, installers & _site smoke test
         run: ./scripts/validate-public-repo.sh

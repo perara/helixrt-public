@@ -211,19 +211,38 @@ if [ "${VERIFY_ONLY}" = "1" ]; then
     exit 0
 fi
 
+# HelixRT fetches and hands in assignments with Git. On a Mac, `git` can be a stub that asks to install it.
+git --version >/dev/null 2>&1 || log "Git is missing. Install it before you open an assignment (Linux: your package manager, Mac: xcode-select --install)."
+
 case "${ACTUAL_KIND}" in
     deb)
         log "Installing ${FILENAME} via dpkg (may prompt for sudo)..."
         sudo dpkg -i "${TMP_DIR}/${FILENAME}" || sudo apt-get install -f -y
         command -v helixrt-v3 >/dev/null 2>&1 || die "Installation did not complete. See the messages above."
-        log "✓ Installed HelixRT v3. Run: helixrt-v3 preflight && helixrt-v3 ui"
+        log "✓ Installed HelixRT Studio. Open it from your applications menu, or run: helixrt-v3 ui"
         ;;
     dmg)
         log "Opening ${FILENAME}..."
         hdiutil attach -nobrowse -quiet "${TMP_DIR}/${FILENAME}" -mountpoint "${TMP_DIR}/mnt"
         trap 'hdiutil detach -quiet "${TMP_DIR}/mnt" >/dev/null 2>&1 || true; rm -rf "${TMP_DIR}"' EXIT
-        cp -R "${TMP_DIR}/mnt/HelixRT Studio.app" /Applications/
-        log "✓ Installed '/Applications/HelixRT Studio.app'"
+        # Without administrator rights, install for this user only.
+        APPS="${HELIXRT_APPLICATIONS_DIR:-/Applications}"
+        [ -w "${APPS}" ] || { APPS="${HOME}/Applications"; mkdir -p "${APPS}"; }
+        APP="${APPS}/HelixRT Studio.app"
+        # macOS stops a signed app whose files are overwritten in place, so swap whole bundles.
+        NEW="${APPS}/.HelixRT Studio.new.$$"
+        OLD="${APPS}/.HelixRT Studio.old.$$"
+        cp -R "${TMP_DIR}/mnt/HelixRT Studio.app" "${NEW}" || { rm -rf "${NEW}"; die "Could not copy the app to ${APPS}."; }
+        if [ -e "${APP}" ]; then
+            mv "${APP}" "${OLD}" || { rm -rf "${NEW}"; die "Could not replace ${APP}."; }
+        fi
+        if ! mv "${NEW}" "${APP}"; then
+            [ ! -e "${OLD}" ] || mv "${OLD}" "${APP}"
+            rm -rf "${NEW}"
+            die "Could not install ${APP}."
+        fi
+        rm -rf "${OLD}"
+        log "✓ Installed '${APP}'. If HelixRT is open, close it and open it again."
         ;;
     portable)
         mkdir -p "${PREFIX}/bin" "${TMP_DIR}/extract"
@@ -232,7 +251,7 @@ case "${ACTUAL_KIND}" in
         [ -n "${BIN_FOUND}" ] || die "Could not find helixrt-v3 binary inside ${FILENAME}"
         install -m 0755 "${BIN_FOUND}" "${PREFIX}/bin/helixrt-v3"
         log "✓ Installed ${PREFIX}/bin/helixrt-v3"
-        log "Next: ${PREFIX}/bin/helixrt-v3 preflight && ${PREFIX}/bin/helixrt-v3 ui"
+        log "Start it with: ${PREFIX}/bin/helixrt-v3 ui"
         ;;
     *)
         die "Unsupported artifact kind: ${ACTUAL_KIND}"
