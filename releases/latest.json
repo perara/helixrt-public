@@ -1,119 +1,127 @@
 {
   "schema_version": "helixrt.public.releases/v1",
-  "version": "2026.12.27.1308",
-  "tag": "v2026.12.27.1308",
-  "released_at_utc": "2026-12-27T22:42:56Z",
+  "version": "2026.12.29.0512",
+  "tag": "v2026.12.29.0512",
+  "released_at_utc": "2026-12-29T05:13:07Z",
   "repository": "perara/helixrt-public",
-  "release_url": "https://github.com/perara/helixrt-public/releases/tag/v2026.12.27.1308",
+  "release_url": "https://github.com/perara/helixrt-public/releases/tag/v2026.12.29.0512",
   "pages_url": "https://perara.github.io/helixrt-public",
-  "checksums_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/SHA256SUMS",
+  "checksums_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/SHA256SUMS",
   "manifest_pubkey_ed25519_hex": "032a1fd0cccd7796cb68f0384810b6c2defabb8f03786c78301ec00ed08fc05c",
   "platforms": {
     "linux-x86_64": {
       "artifacts": [
         {
-          "filename": "helixrt-studio_2026.12.27.1308_amd64.deb",
+          "filename": "helixrt-studio_2026.12.29.0512_amd64.deb",
           "label": "Debian / Ubuntu (.deb, zstd)",
           "kind": "deb",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_amd64.deb",
-          "size_bytes": 1179258,
-          "sha256": "be161758d007cc77a85cd0380ea997d7735dc77d9ee14ef9139541b5cba0f2c8"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_amd64.deb",
+          "size_bytes": 1123656,
+          "sha256": "ebcf60729a6d747a25c8fcf9dbe25ca6e994e9e9dd297116c151e219d4793c7f"
         },
         {
-          "filename": "helixrt-studio_2026.12.27.1308_amd64-compat-gzip.deb",
-          "label": "Debian / Ubuntu (.deb, gzip)",
+          "filename": "helixrt-studio_2026.12.29.0512_amd64-compat-gzip.deb",
+          "label": "Older Debian / Ubuntu (.deb, gzip)",
           "kind": "deb-compat",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_amd64-compat-gzip.deb",
-          "size_bytes": 1369324,
-          "sha256": "b65fc6a34a45591be3dce37edbb92e054f686ea7c9b3feaba94a92592fc33851"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_amd64-compat-gzip.deb",
+          "size_bytes": 1298824,
+          "sha256": "8d811d46d2d8ce8b5f37a8784e477c2c7d9b78bb3c284da78d6727d2790bb216"
         },
         {
-          "filename": "helixrt-studio_2026.12.27.1308_linux_x86_64.tar.gz",
+          "filename": "helixrt-studio_2026.12.29.0512_linux_x86_64.tar.gz",
           "label": "Portable AppDir (.tar.gz)",
           "kind": "portable",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_linux_x86_64.tar.gz",
-          "size_bytes": 1369404,
-          "sha256": "860fa54cb55d8ebcbe223f4e9bf9b47b94f7dc3787f745e70918e1849d3793bd"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_linux_x86_64.tar.gz",
+          "size_bytes": 1298342,
+          "sha256": "4f2098dfefeb511b24c21c4c5aa486476b2ab7001cfa2ecec8d18267266d3ad8"
         }
       ]
     },
     "linux-arm64": {
       "artifacts": [
         {
-          "filename": "helixrt-studio_2026.12.27.1308_arm64.deb",
+          "filename": "helixrt-studio_2026.12.29.0512_arm64.deb",
           "label": "Debian / Ubuntu ARM64 (.deb, zstd)",
           "kind": "deb",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_arm64.deb",
-          "size_bytes": 1147066,
-          "sha256": "e85abb7221da4f415b05ff1d02a4699fc171086daa7bde6af483a8abb5acca28"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_arm64.deb",
+          "size_bytes": 1087004,
+          "sha256": "218d2bc1e2abb01e85f10dc6a7df2f6ab9e5497a61a0fbe7915993356670cae4"
         },
         {
-          "filename": "helixrt-studio_2026.12.27.1308_linux_aarch64.tar.gz",
+          "filename": "helixrt-studio_2026.12.29.0512_arm64-compat-gzip.deb",
+          "label": "Older Debian / Ubuntu ARM64 (.deb, gzip)",
+          "kind": "deb-compat",
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_arm64-compat-gzip.deb",
+          "size_bytes": 1217388,
+          "sha256": "bcc8b88451d3009de7e54c42dd8a9eeb50a38d57d12b89320c7af149feb2718d"
+        },
+        {
+          "filename": "helixrt-studio_2026.12.29.0512_linux_aarch64.tar.gz",
           "label": "Portable AppDir ARM64 (.tar.gz)",
           "kind": "portable",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_linux_aarch64.tar.gz",
-          "size_bytes": 1287747,
-          "sha256": "e42e79ffb976944f5956b76b5ac5b4d291a322f453c85e48a869c5aa252c1290"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_linux_aarch64.tar.gz",
+          "size_bytes": 1217036,
+          "sha256": "99b8876d9d591f18b73d78dcf17c885f6cc81d72d7d92cf664a45e43fb135315"
         }
       ]
     },
     "windows-x86_64": {
       "artifacts": [
         {
-          "filename": "helixrt-studio_2026.12.27.1308_windows_x86_64.msi",
+          "filename": "helixrt-studio_2026.12.29.0512_windows_x86_64.msi",
           "label": "Windows Installer (.msi)",
           "kind": "msi",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_windows_x86_64.msi",
-          "size_bytes": 999424,
-          "sha256": "e41a5b8d9c3b3a7c74a240a77a359abaf93eb687eb786962009653a1086aaccf"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_windows_x86_64.msi",
+          "size_bytes": 958464,
+          "sha256": "01014258e0890dd9102559f41eb6df237c39c442e18dfecf0c37fe8c68e40311"
         },
         {
-          "filename": "helixrt-studio_2026.12.27.1308_windows_x86_64.zip",
+          "filename": "helixrt-studio_2026.12.29.0512_windows_x86_64.zip",
           "label": "Portable Archive (.zip)",
           "kind": "zip",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_windows_x86_64.zip",
-          "size_bytes": 1230057,
-          "sha256": "fe8b7c92e6aa6550c1811e77876d0e43ba85d62cf8caa5511572682f1a13ec9f"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_windows_x86_64.zip",
+          "size_bytes": 1165580,
+          "sha256": "8be7f0674ea5e4b0df5df41502a6e611bf4de1d2f3188935518a5eacd946d483"
         }
       ]
     },
     "macos-arm64": {
       "artifacts": [
         {
-          "filename": "helixrt-studio_2026.12.27.1308_macos_arm64.dmg",
+          "filename": "helixrt-studio_2026.12.29.0512_macos_arm64.dmg",
           "label": "Apple Silicon Disk Image (.dmg)",
           "kind": "dmg",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_macos_arm64.dmg",
-          "size_bytes": 1751653,
-          "sha256": "d724d5bd2c51211008a72a026c5cb8160d96099a1923fae2126cb38312614359"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_macos_arm64.dmg",
+          "size_bytes": 1688453,
+          "sha256": "cd9c7f0f025dd7f984d8b7ef27d1b3c73e1fa470445502cd101f1138acd575f7"
         },
         {
-          "filename": "helixrt-studio_2026.12.27.1308_macos_arm64.tar.gz",
+          "filename": "helixrt-studio_2026.12.29.0512_macos_arm64.tar.gz",
           "label": "Portable App Bundle (.tar.gz)",
           "kind": "portable",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_macos_arm64.tar.gz",
-          "size_bytes": 1271957,
-          "sha256": "2ee0c608f7e15e36754d1b146c140b3064966291359d8668b998636ecafc043f"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_macos_arm64.tar.gz",
+          "size_bytes": 1208119,
+          "sha256": "878272c61c21434f88e4689300ce644bdd7f268b5e827bbaafca3a8062f991cf"
         }
       ]
     },
     "macos-x86_64": {
       "artifacts": [
         {
-          "filename": "helixrt-studio_2026.12.27.1308_macos_x86_64.dmg",
+          "filename": "helixrt-studio_2026.12.29.0512_macos_x86_64.dmg",
           "label": "Intel Mac Disk Image (.dmg), VMs not working yet",
           "kind": "dmg",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_macos_x86_64.dmg",
-          "size_bytes": 1845070,
-          "sha256": "56c488c6dbfcaf82b04303c110e53cb679187d3f2b94449e3c5ea7e18faaa03d"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_macos_x86_64.dmg",
+          "size_bytes": 1773109,
+          "sha256": "a0e255f62117ae6ef7b4c2756fa7762bdba455fdb41df072686325f0d8eb3ad1"
         },
         {
-          "filename": "helixrt-studio_2026.12.27.1308_macos_x86_64.tar.gz",
+          "filename": "helixrt-studio_2026.12.29.0512_macos_x86_64.tar.gz",
           "label": "Portable App Bundle (.tar.gz)",
           "kind": "portable",
-          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.27.1308/helixrt-studio_2026.12.27.1308_macos_x86_64.tar.gz",
-          "size_bytes": 1365917,
-          "sha256": "c927efc5c7bb14a47d6db82d28028e723b25599d034f1447d6473a94ba6b5f43"
+          "url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/helixrt-studio_2026.12.29.0512_macos_x86_64.tar.gz",
+          "size_bytes": 1295982,
+          "sha256": "1b8888b86e11e4e9d02e6b8e558eda8dcec0c6a7d95d8c2c7aef149898e31b99"
         }
       ]
     }

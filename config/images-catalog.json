@@ -1,14 +1,14 @@
 {
  "schema_version": "helixrt.public.images/v1",
- "catalog_revision": 2026122610,
- "updated_at_utc": "2026-12-26T22:13:10Z",
+ "catalog_revision": 2026122916,
+ "updated_at_utc": "2026-12-29T16:30:00Z",
  "default_image_id": "hx3-systems-c-rust-x86_64",
  "images": [
   {
    "id": "hx3-systems-c-rust-x86_64",
    "name": "CS401 Systems Programming (GCC 16 + C/Assembly + Nano)",
    "course": "CS401",
-   "version": "2026.12.1",
+   "version": "2026.12.29",
    "arch": "x86_64",
    "description": "Locked 4-vCPU SMP Linux microVM image with offline GCC C toolchain, POSIX /dev/pts/0 PTY, Landlock ABI v11, and FUSE 7.38 .hx3enc workspace.",
    "vcpus": 4,
@@ -22,11 +22,11 @@
     "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
    },
    "initramfs": {
-    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.1.cpio",
+    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
-    "size_bytes": 189024768,
-    "sha256": "a74665f166ce1f63983e041cdd448bc04ad63624c4fe122f570a6bf0d6098cd7",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-x86_64-2026.12.1.cpio"
+    "size_bytes": 188992000,
+    "sha256": "9a78f68e76c83b5b89d730e42404c0c04deb244f103b7508e491917983702c45",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-x86_64-2026.12.29.cpio"
    },
    "rootfs": null
   },
@@ -48,11 +48,11 @@
     "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
    },
    "initramfs": {
-    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.1.cpio",
+    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
-    "size_bytes": 189024768,
-    "sha256": "a74665f166ce1f63983e041cdd448bc04ad63624c4fe122f570a6bf0d6098cd7",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-x86_64-2026.12.1.cpio"
+    "size_bytes": 188992000,
+    "sha256": "9a78f68e76c83b5b89d730e42404c0c04deb244f103b7508e491917983702c45",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-x86_64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "x86_64/helixrt-is110-x86_64.squashfs",
@@ -80,11 +80,11 @@
     "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
    },
    "initramfs": {
-    "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
+    "s3_key": "aarch64/hx3-systems-arm64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
-    "size_bytes": 177040384,
-    "sha256": "214acc206a80ce3ccaa3bb89917049ef0ea829552b6f24bb5a16ba3c3f63e00e",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-arm64-2026.12.1.cpio"
+    "size_bytes": 176974848,
+    "sha256": "6bcfcd8df8b9d3a85f4121173163a27a68914d46b01e3292e6a8330858623d8e",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-arm64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "aarch64/helixrt-is110-arm64.squashfs",
@@ -112,11 +112,11 @@
     "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
    },
    "initramfs": {
-    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.1.cpio",
+    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
-    "size_bytes": 189024768,
-    "sha256": "a74665f166ce1f63983e041cdd448bc04ad63624c4fe122f570a6bf0d6098cd7",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-x86_64-2026.12.1.cpio"
+    "size_bytes": 188992000,
+    "sha256": "9a78f68e76c83b5b89d730e42404c0c04deb244f103b7508e491917983702c45",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-x86_64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "x86_64/helixrt-is125-x86_64.squashfs",
@@ -144,11 +144,11 @@
     "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
    },
    "initramfs": {
-    "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
+    "s3_key": "aarch64/hx3-systems-arm64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
-    "size_bytes": 177040384,
-    "sha256": "214acc206a80ce3ccaa3bb89917049ef0ea829552b6f24bb5a16ba3c3f63e00e",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-arm64-2026.12.1.cpio"
+    "size_bytes": 176974848,
+    "sha256": "6bcfcd8df8b9d3a85f4121173163a27a68914d46b01e3292e6a8330858623d8e",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-arm64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "aarch64/helixrt-is125-arm64.squashfs",
@@ -162,7 +162,7 @@
    "id": "hx3-systems-arm64",
    "name": "Apple Silicon / ARM64 Systems Exam Profile (HVF / KVM)",
    "course": "CS401",
-   "version": "2026.12.1",
+   "version": "2026.12.29",
    "arch": "aarch64",
    "description": "Real Alpine Linux 6.12 ARM64 MicroVM image with static musl PID-1 Landlock/seccomp/FUSE agent, BusyBox, and offline GCC 14 toolchain for Apple Silicon Hypervisor.framework.",
    "vcpus": 4,
@@ -176,11 +176,11 @@
     "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
    },
    "initramfs": {
-    "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
+    "s3_key": "aarch64/hx3-systems-arm64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
-    "size_bytes": 177040384,
-    "sha256": "214acc206a80ce3ccaa3bb89917049ef0ea829552b6f24bb5a16ba3c3f63e00e",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-arm64-2026.12.1.cpio"
+    "size_bytes": 176974848,
+    "sha256": "6bcfcd8df8b9d3a85f4121173163a27a68914d46b01e3292e6a8330858623d8e",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-arm64-2026.12.29.cpio"
    },
    "rootfs": null
   },
@@ -202,11 +202,11 @@
     "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
    },
    "initramfs": {
-    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.1.cpio",
+    "s3_key": "x86_64/hx3-systems-x86_64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
-    "size_bytes": 189024768,
-    "sha256": "a74665f166ce1f63983e041cdd448bc04ad63624c4fe122f570a6bf0d6098cd7",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-x86_64-2026.12.1.cpio"
+    "size_bytes": 188992000,
+    "sha256": "9a78f68e76c83b5b89d730e42404c0c04deb244f103b7508e491917983702c45",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-x86_64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "x86_64/helixrt-ide-rscode-x86_64.ext4",
@@ -234,11 +234,11 @@
     "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
    },
    "initramfs": {
-    "s3_key": "aarch64/hx3-systems-arm64-2026.12.1.cpio",
+    "s3_key": "aarch64/hx3-systems-arm64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
-    "size_bytes": 177040384,
-    "sha256": "214acc206a80ce3ccaa3bb89917049ef0ea829552b6f24bb5a16ba3c3f63e00e",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/hx3-systems-arm64-2026.12.1.cpio"
+    "size_bytes": 176974848,
+    "sha256": "6bcfcd8df8b9d3a85f4121173163a27a68914d46b01e3292e6a8330858623d8e",
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-arm64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "aarch64/helixrt-ide-rscode-arm64.ext4",

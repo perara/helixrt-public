@@ -14,10 +14,11 @@ Official **public** download site for the **HelixRT Studio student desktop appli
    - `config/images-catalog.json` + `.sig` (`helixrt.public.images/v1`)
    - `channels/stable.json` & `channels/exam-lockdown.json` + `.sig`
 
-## Status of 2026.12.27.1308
+## Status of 2026.12.29.0512
 
 - No ITERON course server exists yet, so students cannot sign in, fetch assignments or hand in work.
-- Tested against a test server on Linux (x86_64), on an Apple Silicon Mac and on a Windows 11 laptop with an AMD processor.
+- Tested against a test server on Linux (x86_64).
+- Apple Silicon Mac and Windows 11 with an AMD processor: the version from 27 December was tested there. This one is built, but not run there yet.
 - Windows with an Intel processor, and ARM64 Linux: built, but not run on real computers.
 - Intel Mac: not ready. We expect that the course environment does not start there.
 - [Git](https://git-scm.com/downloads) must be installed. HelixRT uses it to fetch and hand in assignments.
