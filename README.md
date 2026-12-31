@@ -14,6 +14,21 @@ Official **public** download site for the **HelixRT Studio student desktop appli
    - `config/images-catalog.json` + `.sig` (`helixrt.public.images/v1`)
    - `channels/stable.json` & `channels/exam-lockdown.json` + `.sig`
 
+## Installers and VM images
+
+Use [the latest desktop release](https://github.com/perara/helixrt-public/releases/latest) for the app.
+The installers and the download page read [the current release manifest](releases/latest.json).
+
+HelixRT downloads VM files from the [signed image catalog](config/images-catalog.json).
+Starting with [images-2026123113](https://github.com/perara/helixrt-public/releases/tag/images-2026123113),
+each image release has its own `images-<catalog_revision>` tag. Older releases keep their original
+files so clients with a cached catalog can still download them.
+
+For installer releases through `v2026.12.29.0512`, use the assets on the release page.
+The repository snapshot at an older tag can contain the previous installer manifest.
+The original `v0.3.0` manifest also lists a different filename for the
+[Linux ARM64 portable package](https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_linux_aarch64.tar.gz).
+
 ## Status of 2026.12.29.0512
 
 - No ITERON course server exists yet, so students cannot sign in, fetch assignments or hand in work.
