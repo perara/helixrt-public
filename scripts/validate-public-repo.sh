@@ -60,7 +60,25 @@ assert rel["manifest_pubkey_ed25519_hex"] == pinned_pk
 assert "containers" not in rel, "releases/latest.json must NOT expose server containers"
 for plat in ("linux-x86_64", "linux-arm64", "windows-x86_64", "macos-arm64", "macos-x86_64"):
     assert plat in rel["platforms"] and len(rel["platforms"][plat]["artifacts"]) >= 1
-print("[PASS] runtime-config, images-catalog, and student-only releases/latest.json verified")
+base = "https://github.com/perara/helixrt-public/releases/download/"
+assert rel["tag"] == "v" + rel["version"]
+installers = base + rel["tag"] + "/"
+assert rel["checksums_url"] == installers + "SHA256SUMS"
+for platform in rel["platforms"].values():
+    for file in platform["artifacts"]:
+        assert file["url"] == installers + file["filename"]
+
+ids = {image["id"] for image in cat["images"]}
+assert cat["default_image_id"] in ids
+for channel in ("stable", "exam-lockdown"):
+    path = os.path.join(root, "channels", channel + ".json")
+    assert json.load(open(path, encoding="utf-8"))["pinned_default_image_id"] in ids
+images = base + "images-" + str(cat["catalog_revision"]) + "/"
+for image in cat["images"]:
+    for part in (image["kernel"], image["initramfs"], image.get("rootfs")):
+        if part is not None:
+            assert part["presigned_url"].startswith(images), image["id"]
+print("[PASS] Installer and VM downloads use their own release tags and both channels resolve")
 
 # Verify zero private `perara/helixrt` URL leaks, zero old dual-license strings,
 # and zero server/hosting/container content leaked into public student assets.
@@ -189,7 +207,7 @@ do
     code="$(curl --noproxy '*' -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}${path}")"
     [ "${code}" = "200" ] || { echo "[FAIL] GET ${path} expected 200, got ${code}" >&2; exit 1; }
 done
-echo "[PASS] All 11 GitHub Pages routes returned HTTP 200"
+echo "[PASS] All staged GitHub Pages routes returned HTTP 200"
 
 echo "=== [5/5] Installer dry-run against staged releases/latest.json ==="
 bash "${STAGE}/install.sh" --dry-run --releases-url "http://127.0.0.1:${PORT}/releases/latest.json"

@@ -49,6 +49,18 @@ jobs:
       - name: Validate public repo
         run: ./scripts/validate-public-repo.sh
 
+      - name: Require the latest published installer and its exact tagged manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git diff --quiet releases/latest.json && exit 0
+          tag="$(jq -er .tag releases/latest.json)"
+          [[ "$tag" =~ ^v[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]{4}$ ]]
+          test "$tag" = "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
+          git fetch --no-tags --depth=1 origin "refs/tags/$tag"
+          git show FETCH_HEAD:releases/latest.json | cmp - releases/latest.json
+
       - name: Commit & push updated release metadata
         run: |
           set -euo pipefail
