@@ -61,6 +61,7 @@ assert "containers" not in rel, "releases/latest.json must NOT expose server con
 for plat in ("linux-x86_64", "linux-arm64", "windows-x86_64", "macos-arm64", "macos-x86_64"):
     assert plat in rel["platforms"] and len(rel["platforms"][plat]["artifacts"]) >= 1
 base = "https://github.com/perara/helixrt-public/releases/download/"
+assert re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]{4}", rel["version"])
 assert rel["tag"] == "v" + rel["version"]
 installers = base + rel["tag"] + "/"
 assert rel["checksums_url"] == installers + "SHA256SUMS"

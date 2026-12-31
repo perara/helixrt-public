@@ -20,7 +20,7 @@ HelixRT v3 Installer (Linux & macOS)
 
 Options:
   --releases-url <url>  Override releases/latest.json URL
-  --version <tag>       Verify/expect a specific release tag (e.g. v0.3.0)
+  --version <tag>       Verify/expect a specific release tag (e.g. v2026.12.29.0512)
   --method <mode>       auto | deb | portable | dmg
   --prefix <dir>        Portable install prefix (default: ~/.local)
   --dry-run             Resolve platform & artifact and print install plan without modifying system
