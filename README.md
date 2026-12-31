@@ -29,6 +29,10 @@ The repository snapshot at an older tag can contain the previous installer manif
 The original `v0.3.0` manifest also lists a different filename for the
 [Linux ARM64 portable package](https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-studio_0.3.0_linux_aarch64.tar.gz).
 
+## Current release v2026.12.31.1557
+
+See the [download page](https://perara.github.io/helixrt-public/) for platform limitations. Intel Mac course environments remain unsupported.
+
 ## Status of 2026.12.29.0512
 
 - No ITERON course server exists yet, so students cannot sign in, fetch assignments or hand in work.
