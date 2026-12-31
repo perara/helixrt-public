@@ -1,7 +1,7 @@
 {
  "schema_version": "helixrt.public.images/v1",
- "catalog_revision": 2026122916,
- "updated_at_utc": "2026-12-29T16:30:00Z",
+ "catalog_revision": 2026123113,
+ "updated_at_utc": "2026-12-31T13:46:47Z",
  "default_image_id": "hx3-systems-c-rust-x86_64",
  "images": [
   {
@@ -19,14 +19,14 @@
     "format": "bzimage",
     "size_bytes": 11768832,
     "sha256": "c45fdd18938a21fb3278fa79edc3794431cb49d3e52538ba7aaebb298379d1f2",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/vmlinuz-6.12-helixrt-x86_64"
    },
    "initramfs": {
     "s3_key": "x86_64/hx3-systems-x86_64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
     "size_bytes": 188992000,
     "sha256": "9a78f68e76c83b5b89d730e42404c0c04deb244f103b7508e491917983702c45",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-x86_64-2026.12.29.cpio"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/hx3-systems-x86_64-2026.12.29.cpio"
    },
    "rootfs": null
   },
@@ -45,21 +45,21 @@
     "format": "bzimage",
     "size_bytes": 11768832,
     "sha256": "c45fdd18938a21fb3278fa79edc3794431cb49d3e52538ba7aaebb298379d1f2",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/vmlinuz-6.12-helixrt-x86_64"
    },
    "initramfs": {
     "s3_key": "x86_64/hx3-systems-x86_64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
     "size_bytes": 188992000,
     "sha256": "9a78f68e76c83b5b89d730e42404c0c04deb244f103b7508e491917983702c45",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-x86_64-2026.12.29.cpio"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/hx3-systems-x86_64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "x86_64/helixrt-is110-x86_64.squashfs",
     "format": "squashfs",
     "size_bytes": 671657984,
     "sha256": "b59a08ec13d1f0b871eb22df371e61a011447b2c8ed670a81476f38fafa333ab",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/helixrt-is110-x86_64.squashfs"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/helixrt-is110-x86_64.squashfs"
    }
   },
   {
@@ -77,21 +77,21 @@
     "format": "arm64_image",
     "size_bytes": 34865152,
     "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/Image-6.12-helixrt-arm64"
    },
    "initramfs": {
     "s3_key": "aarch64/hx3-systems-arm64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
     "size_bytes": 176974848,
     "sha256": "6bcfcd8df8b9d3a85f4121173163a27a68914d46b01e3292e6a8330858623d8e",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-arm64-2026.12.29.cpio"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/hx3-systems-arm64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "aarch64/helixrt-is110-arm64.squashfs",
     "format": "squashfs",
     "size_bytes": 660611072,
     "sha256": "9d39bf6c1933756805ba84058e1fa0a52074ed79ea01d371ba5eaa3decd5ae51",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/helixrt-is110-arm64.squashfs"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/helixrt-is110-arm64.squashfs"
    }
   },
   {
@@ -109,21 +109,21 @@
     "format": "bzimage",
     "size_bytes": 11768832,
     "sha256": "c45fdd18938a21fb3278fa79edc3794431cb49d3e52538ba7aaebb298379d1f2",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/vmlinuz-6.12-helixrt-x86_64"
    },
    "initramfs": {
     "s3_key": "x86_64/hx3-systems-x86_64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
     "size_bytes": 188992000,
     "sha256": "9a78f68e76c83b5b89d730e42404c0c04deb244f103b7508e491917983702c45",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-x86_64-2026.12.29.cpio"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/hx3-systems-x86_64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "x86_64/helixrt-is125-x86_64.squashfs",
     "format": "squashfs",
     "size_bytes": 598487040,
     "sha256": "dfe107be46bd467af8ef8cd011a550c88c16bd748db87d72ca7a60f04dea964f",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/helixrt-is125-x86_64.squashfs"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/helixrt-is125-x86_64.squashfs"
    }
   },
   {
@@ -141,21 +141,21 @@
     "format": "arm64_image",
     "size_bytes": 34865152,
     "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/Image-6.12-helixrt-arm64"
    },
    "initramfs": {
     "s3_key": "aarch64/hx3-systems-arm64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
     "size_bytes": 176974848,
     "sha256": "6bcfcd8df8b9d3a85f4121173163a27a68914d46b01e3292e6a8330858623d8e",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-arm64-2026.12.29.cpio"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/hx3-systems-arm64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "aarch64/helixrt-is125-arm64.squashfs",
     "format": "squashfs",
     "size_bytes": 591679488,
     "sha256": "942ad226f3d8bcb322192386f089cf40bf41359ba96858f57a9f0908a0122753",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/helixrt-is125-arm64.squashfs"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/helixrt-is125-arm64.squashfs"
    }
   },
   {
@@ -173,14 +173,14 @@
     "format": "arm64_image",
     "size_bytes": 34865152,
     "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/Image-6.12-helixrt-arm64"
    },
    "initramfs": {
     "s3_key": "aarch64/hx3-systems-arm64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
     "size_bytes": 176974848,
     "sha256": "6bcfcd8df8b9d3a85f4121173163a27a68914d46b01e3292e6a8330858623d8e",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-arm64-2026.12.29.cpio"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/hx3-systems-arm64-2026.12.29.cpio"
    },
    "rootfs": null
   },
@@ -199,21 +199,21 @@
     "format": "bzimage",
     "size_bytes": 11768832,
     "sha256": "c45fdd18938a21fb3278fa79edc3794431cb49d3e52538ba7aaebb298379d1f2",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/vmlinuz-6.12-helixrt-x86_64"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/vmlinuz-6.12-helixrt-x86_64"
    },
    "initramfs": {
     "s3_key": "x86_64/hx3-systems-x86_64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
     "size_bytes": 188992000,
     "sha256": "9a78f68e76c83b5b89d730e42404c0c04deb244f103b7508e491917983702c45",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-x86_64-2026.12.29.cpio"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/hx3-systems-x86_64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "x86_64/helixrt-ide-rscode-x86_64.ext4",
     "format": "ext4_ro",
     "size_bytes": 1677721600,
     "sha256": "0b03555077147b9985d9f90989e7a64658acb60732a81dcd6c265f49bff52719",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-ide-rscode-x86_64.ext4"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/helixrt-ide-rscode-x86_64.ext4"
    }
   },
   {
@@ -231,21 +231,21 @@
     "format": "arm64_image",
     "size_bytes": 34865152,
     "sha256": "a39850604cce0f231685f31d826d625f373878113a49c7ec985b2291a5ea2443",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.1/Image-6.12-helixrt-arm64"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/Image-6.12-helixrt-arm64"
    },
    "initramfs": {
     "s3_key": "aarch64/hx3-systems-arm64-2026.12.29.cpio",
     "format": "svr4_newc_cpio",
     "size_bytes": 176974848,
     "sha256": "6bcfcd8df8b9d3a85f4121173163a27a68914d46b01e3292e6a8330858623d8e",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v2026.12.29.0512/hx3-systems-arm64-2026.12.29.cpio"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/hx3-systems-arm64-2026.12.29.cpio"
    },
    "rootfs": {
     "s3_key": "aarch64/helixrt-ide-rscode-arm64.ext4",
     "format": "ext4_ro",
     "size_bytes": 1677721600,
     "sha256": "bdc2a0db7e6452cf4d0e6fb5c0bd10817e7aebf55e8bad7eb83563f6008a3de0",
-    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/v0.3.0/helixrt-ide-rscode-arm64.ext4"
+    "presigned_url": "https://github.com/perara/helixrt-public/releases/download/images-2026123113/helixrt-ide-rscode-arm64.ext4"
    }
   }
  ]
